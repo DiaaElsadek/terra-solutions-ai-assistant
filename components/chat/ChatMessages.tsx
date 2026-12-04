@@ -8,8 +8,8 @@ import { MessageBubble } from "./MessageBubble";
 import { TypingIndicator } from "./TypingIndicator";
 import { SuggestedPrompts } from "./SuggestedPrompts";
 
-/** Breathing room above the last response, matching the wrapper's `scroll-mt-4`. */
-const LAST_RESPONSE_OFFSET = 16;
+/** Breathing room above the anchored message, matching the wrapper's `scroll-mt-4`. */
+const ANCHOR_OFFSET = 16;
 
 /** Respect the OS reduced-motion preference while keeping scroll transitions smooth by default. */
 function getScrollBehavior(): ScrollBehavior {
@@ -34,9 +34,10 @@ interface ChatMessagesProps {
 }
 
 /**
- * Scrollable conversation area with viewport-safe centering (`my-auto`),
- * smoothly scrolling to the top of the last assistant response when opening a
- * conversation, and smooth scroll-to-bottom updates during active generation.
+ * Scrollable conversation area with viewport-safe centering (`my-auto`).
+ * Opening a conversation smoothly anchors the viewport at the top of its last
+ * question, while a newly started response anchors at its own beginning and is
+ * not followed to the bottom as it streams.
  */
 export function ChatMessages({
   conversationId,
@@ -49,30 +50,33 @@ export function ChatMessages({
   onRetry,
 }: ChatMessagesProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const lastUserRef = useRef<HTMLDivElement>(null);
   const lastAssistantRef = useRef<HTMLDivElement>(null);
-  const scrollAnimationFrameRef = useRef<number | null>(null);
   const prevConvIdRef = useRef<string | undefined>(undefined);
   const prevMessageCountRef = useRef(0);
-  const prevGeneratingConvIdRef = useRef<string | null>(null);
   const wasGeneratingRef = useRef(false);
 
+  let lastUserIdx = -1;
   let lastAssistantIdx = -1;
   for (let i = messages.length - 1; i >= 0; i--) {
-    if (messages[i].role === "assistant") {
-      lastAssistantIdx = i;
-      break;
+    if (lastUserIdx === -1 && messages[i].role === "user") {
+      lastUserIdx = i;
     }
+    if (lastAssistantIdx === -1 && messages[i].role === "assistant") {
+      lastAssistantIdx = i;
+    }
+    if (lastUserIdx !== -1 && lastAssistantIdx !== -1) break;
   }
+
+  const lastMessageRole = messages[messages.length - 1]?.role;
 
   useEffect(() => {
     const isConversationSwitch = prevConvIdRef.current !== conversationId;
     const previousMessageCount = prevMessageCountRef.current;
-    const previousGeneratingConvId = prevGeneratingConvIdRef.current;
     const wasGenerating = wasGeneratingRef.current;
 
     prevConvIdRef.current = conversationId;
     prevMessageCountRef.current = messages.length;
-    prevGeneratingConvIdRef.current = generatingConversationId ?? null;
     wasGeneratingRef.current = isGenerating;
 
     const container = scrollRef.current;
@@ -80,84 +84,57 @@ export function ChatMessages({
 
     const scrollBehavior = getScrollBehavior();
 
-    if (isConversationSwitch) {
-      const target = lastAssistantRef.current;
-      let targetScrollTop = container.scrollHeight;
-
-      if (target) {
-        const containerTop = container.getBoundingClientRect().top;
-        const targetTop =
-          target.getBoundingClientRect().top - containerTop + container.scrollTop;
-        targetScrollTop = Math.max(0, targetTop - LAST_RESPONSE_OFFSET);
+    const scrollToTopOf = (element: HTMLElement | null) => {
+      if (!element) {
+        container.scrollTo({ top: 0, behavior: scrollBehavior });
+        return;
       }
 
-      // Start the smooth animation after the newly opened conversation has
-      // been painted. A double frame guarantees a paint has happened first;
-      // initiating it in the same frame makes browsers jump instantly.
-      if (scrollAnimationFrameRef.current !== null) {
-        cancelAnimationFrame(scrollAnimationFrameRef.current);
-      }
-      console.log(
-        "[ChatScroll] schedule " +
-          JSON.stringify({
-            targetScrollTop,
-            current: container.scrollTop,
-            scrollHeight: container.scrollHeight,
-            behavior: scrollBehavior,
-          })
-      );
-      scrollAnimationFrameRef.current = requestAnimationFrame(() => {
-        scrollAnimationFrameRef.current = requestAnimationFrame(() => {
-          scrollAnimationFrameRef.current = null;
-          if (!container.isConnected) return;
-          console.log(
-            "[ChatScroll] fire " +
-              JSON.stringify({
-                current: container.scrollTop,
-                targetScrollTop,
-                scrollHeight: container.scrollHeight,
-                behavior: scrollBehavior,
-              })
-          );
-          container.scrollTo({
-            top: targetScrollTop,
-            behavior: scrollBehavior,
-          });
-          console.log("[ChatScroll] after " + container.scrollTop);
-        });
+      const containerTop = container.getBoundingClientRect().top;
+      const targetTop =
+        element.getBoundingClientRect().top - containerTop + container.scrollTop;
+
+      container.scrollTo({
+        top: Math.max(0, targetTop - ANCHOR_OFFSET),
+        behavior: scrollBehavior,
       });
+    };
+
+    // Opening a conversation anchors the viewport at its last question.
+    if (isConversationSwitch) {
+      scrollToTopOf(lastUserRef.current);
       return;
     }
 
     const hasNewMessages = messages.length > previousMessageCount;
     const generationJustStarted = isGenerating && !wasGenerating;
-    const generationJustFinished = wasGenerating && !isGenerating;
-    const generationOwner = generationJustFinished
-      ? previousGeneratingConvId
-      : generatingConversationId ?? null;
     const generationBelongsToThisConversation =
-      generationOwner !== null && generationOwner === conversationId;
+      generatingConversationId !== null &&
+      generatingConversationId === conversationId;
 
-    // Follow the live turn only when it belongs to the visible conversation.
-    // A response finishing in a background conversation must not yank an
-    // already-opened conversation away from its last-response anchor.
     if (
       hasNewMessages ||
-      (generationJustStarted && generationBelongsToThisConversation) ||
-      (generationJustFinished && generationBelongsToThisConversation)
+      (generationJustStarted && generationBelongsToThisConversation)
     ) {
-      if (scrollAnimationFrameRef.current !== null) {
-        cancelAnimationFrame(scrollAnimationFrameRef.current);
-        scrollAnimationFrameRef.current = null;
+      if (lastMessageRole === "assistant") {
+        // A response just started: keep its beginning in view and let the rest
+        // stream below without chasing the bottom.
+        scrollToTopOf(lastAssistantRef.current);
+      } else {
+        // A new question was sent: keep it and the typing indicator visible.
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: scrollBehavior,
+        });
       }
-      container.scrollTo({
-        top: container.scrollHeight,
-        behavior: scrollBehavior,
-      });
     }
+
+    // Deliberately no scroll when generation finishes: a completed response
+    // must not pull the viewport away from the point where it started.
   }, [
     conversationId,
     messages.length,
+    lastMessageRole,
     isGenerating,
     generatingConversationId,
   ]);
@@ -209,7 +186,13 @@ export function ChatMessages({
         {messages.map((msg, idx) => (
           <div
             key={msg.id}
-            ref={idx === lastAssistantIdx ? lastAssistantRef : undefined}
+            ref={
+              idx === lastUserIdx
+                ? lastUserRef
+                : idx === lastAssistantIdx
+                  ? lastAssistantRef
+                  : undefined
+            }
             className="scroll-mt-4"
           >
             <MessageBubble
