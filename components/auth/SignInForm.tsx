@@ -158,7 +158,7 @@ export function SignInForm() {
         >
           <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <span>
-            <strong className="text-terra-gold-light">Demo Local Auth:</strong>{" "}
+            <strong className="text-terra-ink">Demo Local Auth:</strong>{" "}
             Temporary frontend adapter stored in this browser only (SHA-256 hashed, not production auth).
           </span>
         </div>
@@ -166,7 +166,7 @@ export function SignInForm() {
         {formError && (
           <div
             role="alert"
-            className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300 flex items-start gap-2.5"
+            className="mb-5 rounded-xl border border-red-600/30 bg-red-500/10 p-3 text-xs text-red-700 dark:border-red-500/40 dark:text-red-300 flex items-start gap-2.5"
           >
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{formError}</span>
@@ -236,7 +236,7 @@ export function SignInForm() {
             size="md"
             disabled={isSubmitting}
             onClick={handleDemoAgentSignIn}
-            leftIcon={<TerraMark size="xs" variant="bare" />}
+            leftIcon={<TerraMark size="xs" variant="badge" className="h-5 w-5 rounded-md [&_svg]:h-3" />}
             className="w-full"
           >
             Quick Demo Agent Sign-In

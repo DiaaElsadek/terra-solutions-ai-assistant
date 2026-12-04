@@ -60,7 +60,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
               <h2
                 dir={dir}
                 className={clsx(
-                  "font-display text-[15px] sm:text-base font-bold text-terra-gold-light mt-4 first:mt-0 tracking-tight",
+                  "font-display text-[15px] sm:text-base font-bold text-terra-ink mt-4 first:mt-0 tracking-tight",
                   dirAlignClass(dir)
                 )}
               >
@@ -190,7 +190,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           ),
           a: ({ href, children }) => {
             if (!isSafeHttpUrl(href)) {
-              return <span className="text-terra-gold-pale">{children}</span>;
+              return <span className="text-terra-ink-soft">{children}</span>;
             }
             return (
               <a
@@ -219,16 +219,16 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
                 className={clsx(
                   dirAlignClass(dir),
                   isDanger
-                    ? "rounded-xl border border-red-500/35 border-s-2 border-s-red-400 bg-red-500/[0.09] px-4 py-3 text-xs sm:text-[13.5px] text-red-100 my-3 flex items-start gap-2.5"
+                    ? "rounded-xl border border-red-600/30 border-s-2 border-s-red-500 bg-red-500/[0.09] px-4 py-3 text-xs sm:text-[13.5px] text-red-900 dark:border-red-500/35 dark:border-s-red-400 dark:text-red-100 my-3 flex items-start gap-2.5"
                     : isWarning
-                    ? "rounded-xl border border-amber-500/30 border-s-2 border-s-amber-400 bg-amber-500/10 px-4 py-3 text-xs sm:text-[13.5px] text-amber-100 my-3 flex items-start gap-2.5"
-                    : "rounded-xl border border-primary/35 border-s-2 border-s-primary bg-primary/[0.08] px-4 py-3 text-xs sm:text-[13.5px] text-terra-gold-light my-3 flex items-start gap-2.5"
+                    ? "rounded-xl border border-amber-600/30 border-s-2 border-s-amber-500 bg-amber-500/10 px-4 py-3 text-xs sm:text-[13.5px] text-amber-900 dark:border-amber-500/30 dark:border-s-amber-400 dark:text-amber-100 my-3 flex items-start gap-2.5"
+                    : "rounded-xl border border-primary/35 border-s-2 border-s-primary bg-primary/[0.08] px-4 py-3 text-xs sm:text-[13.5px] text-terra-ink my-3 flex items-start gap-2.5"
                 )}
               >
                 {isDanger ? (
-                  <ShieldAlert className="h-4 w-4 text-red-400 shrink-0 mt-0.5" />
+                  <ShieldAlert className="h-4 w-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
                 ) : isWarning ? (
-                  <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                  <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 ) : (
                   <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 )}
@@ -242,7 +242,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           pre: ({ children }) => (
             <pre
               dir="ltr"
-              className="my-3 overflow-x-auto rounded-xl border border-border/80 bg-[#120E08] p-3.5 text-xs text-terra-gold-light text-left leading-relaxed terra-subtle-shadow"
+              className="my-3 overflow-x-auto rounded-xl border border-border/80 bg-surface-inset p-3.5 text-xs text-terra-ink text-left leading-relaxed terra-subtle-shadow"
             >
               {children}
             </pre>
@@ -250,7 +250,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           code: ({ children, className }) => {
             const isBlock = Boolean(className);
             if (isBlock) {
-              return <code className="font-mono text-xs text-terra-gold-light">{children}</code>;
+              return <code className="font-mono text-xs text-terra-ink">{children}</code>;
             }
             return (
               <code
@@ -264,7 +264,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           table: ({ children }) => {
             const tableDir = detectTextDirection(extractText(children), "ltr");
             return (
-              <div className="my-3 overflow-x-auto rounded-xl border border-border/80 bg-[#120E08] terra-subtle-shadow">
+              <div className="my-3 overflow-x-auto rounded-xl border border-border/80 bg-surface-inset terra-subtle-shadow">
                 <table
                   dir={tableDir}
                   className={clsx("w-full text-[13px] border-collapse", dirAlignClass(tableDir))}
@@ -275,12 +275,12 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             );
           },
           thead: ({ children }) => (
-            <thead className="bg-[#1B150B] text-terra-gold-pale border-b border-border/85">
+            <thead className="bg-surface-inset-header text-terra-ink-soft border-b border-border/85">
               {children}
             </thead>
           ),
           tr: ({ children }) => (
-            <tr className="odd:bg-transparent even:bg-white/[0.015] hover:bg-background-tertiary/55 transition-colors duration-100">
+            <tr className="odd:bg-transparent even:bg-foreground/[0.025] dark:even:bg-white/[0.015] hover:bg-background-tertiary/55 transition-colors duration-100">
               {children}
             </tr>
           ),
@@ -305,7 +305,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
               <td
                 dir={dir}
                 className={clsx(
-                  "px-3.5 py-2.5 border-t border-border/45 align-top leading-relaxed text-terra-gold-light",
+                  "px-3.5 py-2.5 border-t border-border/45 align-top leading-relaxed text-terra-ink",
                   dirAlignClass(dir)
                 )}
               >

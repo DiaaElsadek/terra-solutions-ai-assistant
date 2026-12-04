@@ -125,7 +125,7 @@ export function MessageBubble({
         <div className="flex flex-col items-end gap-1 max-w-[85%] sm:max-w-[74%]">
           <div
             dir={userDir}
-            className={`rounded-2xl rounded-te-sm border border-primary/25 bg-[#231B0E] text-terra-gold-light px-4 py-2.5 text-sm font-medium leading-relaxed whitespace-pre-wrap break-words terra-subtle-shadow ${dirAlignClass(userDir)}`}
+            className={`rounded-2xl rounded-te-sm border border-primary/25 bg-user-bubble text-user-bubble-foreground px-4 py-2.5 text-sm font-medium leading-relaxed whitespace-pre-wrap break-words terra-subtle-shadow ${dirAlignClass(userDir)}`}
           >
             {message.content.includes("\n") ? (
               <BidiText text={message.content} fallbackDir={userDir} />
@@ -152,12 +152,12 @@ export function MessageBubble({
     return (
       <div className="flex items-start gap-3.5 max-w-3xl w-full terra-animate-in">
         <Avatar variant="assistant" size="md" />
-        <div className="flex-1 min-w-0 rounded-xl border border-red-500/35 bg-red-500/[0.08] p-4 text-sm text-red-100 space-y-3">
-          <div className="flex items-center gap-2 font-display font-semibold text-red-300 text-xs sm:text-sm">
+        <div className="flex-1 min-w-0 rounded-xl border border-red-600/30 bg-red-500/[0.08] p-4 text-sm text-red-900 dark:border-red-500/35 dark:text-red-100 space-y-3">
+          <div className="flex items-center gap-2 font-display font-semibold text-red-700 dark:text-red-300 text-xs sm:text-sm">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>Unable to complete response</span>
           </div>
-          <div className="text-xs text-red-200/85 leading-relaxed space-y-1">
+          <div className="text-xs text-red-800/90 dark:text-red-200/85 leading-relaxed space-y-1">
             <BidiText text={errorText} fallbackDir="ltr" />
           </div>
           {onRetry && (
@@ -241,13 +241,13 @@ export function MessageBubble({
 
         {/* Neutral advisories (source conflicts, unavailability notices) */}
         {message.warnings && message.warnings.length > 0 && (
-          <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.07] px-3.5 py-2.5 space-y-1.5">
+          <div className="rounded-xl border border-amber-600/25 bg-amber-500/[0.08] dark:border-amber-500/25 dark:bg-amber-500/[0.07] px-3.5 py-2.5 space-y-1.5">
             {message.warnings.map((w, idx) => (
               <div
                 key={idx}
-                className="text-[11.5px] text-amber-200/90 flex items-start gap-2 leading-relaxed"
+                className="text-[11.5px] text-amber-900 dark:text-amber-200/90 flex items-start gap-2 leading-relaxed"
               >
-                <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
+                <AlertTriangle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <div className="flex-1 min-w-0 space-y-0.5">
                   <BidiText text={w} fallbackDir="ltr" />
                 </div>

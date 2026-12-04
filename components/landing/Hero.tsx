@@ -74,7 +74,7 @@ export function Hero({
       {/* Subtle architectural hairline grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(203,179,106,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(203,179,106,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(143,112,40,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(143,112,40,0.055)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(203,179,106,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(203,179,106,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"
       />
       <div
         aria-hidden="true"
@@ -86,8 +86,8 @@ export function Hero({
           {/* Left column */}
           <div className="lg:col-span-6 space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-3 py-1">
-              <TerraMark size="xs" variant="bare" className="[&_svg]:h-3.5" />
-              <span className="text-xs font-medium text-terra-gold-light">
+              <TerraMark size="xs" variant="badge" className="h-5 w-5 rounded-md [&_svg]:h-3" />
+              <span className="text-xs font-medium text-terra-ink">
                 {BRAND.assistant.name}
               </span>
             </div>
@@ -99,7 +99,7 @@ export function Hero({
               </h1>
               <p
                 dir="rtl"
-                className="font-display text-base sm:text-lg font-semibold text-terra-gold-pale/90 text-start"
+                className="font-display text-base sm:text-lg font-semibold text-terra-ink-soft text-start"
               >
                 كل معلومات Terra Solutions المعتمدة، في مساحة عمل واحدة.
               </p>
@@ -195,7 +195,7 @@ export function Hero({
                         className={clsx(
                           "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10.5px] font-medium transition-colors cursor-pointer",
                           active
-                            ? "bg-primary/15 text-terra-gold-light border border-primary/35"
+                            ? "bg-primary/15 text-terra-ink border border-primary/35"
                             : "text-foreground-muted hover:text-foreground border border-transparent"
                         )}
                       >
@@ -212,7 +212,7 @@ export function Hero({
                   <div className="flex justify-end">
                     <div
                       dir="rtl"
-                      className="max-w-[85%] rounded-2xl rounded-te-sm border border-primary/25 bg-[#231B0E] px-4 py-2 text-xs sm:text-[13px] font-medium text-terra-gold-light"
+                      className="max-w-[85%] rounded-2xl rounded-te-sm border border-primary/25 bg-user-bubble px-4 py-2 text-xs sm:text-[13px] font-medium text-user-bubble-foreground"
                     >
                       قارن أسعار خيوط Aptos Cat Eye و Aptos Lifting؟
                     </div>
@@ -230,21 +230,21 @@ export function Hero({
                         </Badge>
                       </div>
 
-                      <p dir="rtl" className="text-xs sm:text-[13px] leading-relaxed text-terra-gold-light">
+                      <p dir="rtl" className="text-xs sm:text-[13px] leading-relaxed text-terra-ink">
                         الأسعار الموثقة لخدمات خيوط الشد:{" "}
-                        <span className="inline-block rounded-md bg-primary/14 px-1.5 py-px border border-primary/28 text-terra-gold-light font-medium terra-tabular">
+                        <span className="inline-block rounded-md bg-primary/14 px-1.5 py-px border border-primary/28 text-terra-ink font-medium terra-tabular">
                           Aptos Cat Eye 5000 AED
                         </span>{" "}
                         مقارنة بـ{" "}
-                        <span className="inline-block rounded-md bg-primary/14 px-1.5 py-px border border-primary/28 text-terra-gold-light font-medium terra-tabular">
+                        <span className="inline-block rounded-md bg-primary/14 px-1.5 py-px border border-primary/28 text-terra-ink font-medium terra-tabular">
                           Aptos Lifting 8000 AED
                         </span>
                         .
                       </p>
 
-                      <div className="overflow-hidden rounded-xl border border-border/80 bg-[#120E08]">
+                      <div className="overflow-hidden rounded-xl border border-border/80 bg-surface-inset">
                         <table className="w-full text-[11.5px] border-collapse">
-                          <thead className="bg-[#1B150B] text-terra-gold-pale border-b border-border/80">
+                          <thead className="bg-surface-inset-header text-terra-ink-soft border-b border-border/80">
                             <tr>
                               <th className="px-3 py-1.5 text-start font-display font-semibold">
                                 Service
@@ -259,15 +259,15 @@ export function Hero({
                               <td className="px-3 py-2 font-medium text-foreground">
                                 Aptos Cat Eye Threads
                               </td>
-                              <td className="px-3 py-2 text-end font-mono terra-tabular text-emerald-300 font-semibold">
+                              <td className="px-3 py-2 text-end font-mono terra-tabular text-emerald-700 dark:text-emerald-300 font-semibold">
                                 5000 AED
                               </td>
                             </tr>
-                            <tr className="bg-white/[0.015]">
+                            <tr className="bg-foreground/[0.025] dark:bg-white/[0.015]">
                               <td className="px-3 py-2 font-medium text-foreground">
                                 Aptos Lifting Threads
                               </td>
-                              <td className="px-3 py-2 text-end font-mono terra-tabular text-emerald-300 font-semibold">
+                              <td className="px-3 py-2 text-end font-mono terra-tabular text-emerald-700 dark:text-emerald-300 font-semibold">
                                 8000 AED
                               </td>
                             </tr>
@@ -275,7 +275,7 @@ export function Hero({
                         </table>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/60 px-3 py-1.5 text-[11px] text-foreground-muted">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-background-secondary/70 px-3 py-1.5 text-[11px] text-foreground-muted">
                         <span className="inline-flex items-center gap-1.5 truncate">
                           <FileSpreadsheet className="h-3.5 w-3.5 text-primary shrink-0" />
                           <span className="truncate">
@@ -297,7 +297,7 @@ export function Hero({
                   <div className="flex justify-end">
                     <div
                       dir="rtl"
-                      className="max-w-[85%] rounded-2xl rounded-te-sm border border-primary/25 bg-[#231B0E] px-4 py-2 text-xs sm:text-[13px] font-medium text-terra-gold-light"
+                      className="max-w-[85%] rounded-2xl rounded-te-sm border border-primary/25 bg-user-bubble px-4 py-2 text-xs sm:text-[13px] font-medium text-user-bubble-foreground"
                     >
                       هل البوتوكس مسموح للحامل؟
                     </div>
@@ -316,23 +316,23 @@ export function Hero({
                       </div>
 
                       <dl className="grid grid-cols-2 gap-px rounded-xl border border-border/80 bg-border/45 overflow-hidden text-xs">
-                        <div className="bg-[#120E08] p-2.5 space-y-1">
+                        <div className="bg-surface-inset p-2.5 space-y-1">
                           <dt className="text-[10.5px] text-foreground-muted">During Pregnancy</dt>
-                          <dd className="font-semibold text-red-300 flex items-center gap-1">
+                          <dd className="font-semibold text-red-700 dark:text-red-300 flex items-center gap-1">
                             <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
                             <span>Not Permitted</span>
                           </dd>
                         </div>
-                        <div className="bg-[#120E08] p-2.5 space-y-1">
+                        <div className="bg-surface-inset p-2.5 space-y-1">
                           <dt className="text-[10.5px] text-foreground-muted">Clinic Action</dt>
-                          <dd className="font-semibold text-terra-gold-light flex items-center gap-1">
+                          <dd className="font-semibold text-terra-ink flex items-center gap-1">
                             <CheckCircle2 className="h-3.5 w-3.5 text-primary shrink-0" />
                             <span>Refer to Specialist</span>
                           </dd>
                         </div>
                       </dl>
 
-                      <div className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/60 px-3 py-1.5 text-[11px] text-foreground-muted">
+                      <div className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background-secondary/70 px-3 py-1.5 text-[11px] text-foreground-muted">
                         <span className="inline-flex items-center gap-1.5 truncate">
                           <FileSpreadsheet className="h-3.5 w-3.5 text-primary shrink-0" />
                           <span>pregnancy and lactation · Sheet Tab Linked</span>
@@ -347,7 +347,7 @@ export function Hero({
               {activeTab === "device" && (
                 <div className="space-y-4 terra-animate-in">
                   <div className="flex justify-end">
-                    <div className="max-w-[85%] rounded-2xl rounded-te-sm border border-primary/25 bg-[#231B0E] px-4 py-2 text-xs sm:text-[13px] font-medium text-terra-gold-light">
+                    <div className="max-w-[85%] rounded-2xl rounded-te-sm border border-primary/25 bg-user-bubble px-4 py-2 text-xs sm:text-[13px] font-medium text-user-bubble-foreground">
                       Candela GentleMax Pro Plus specifications
                     </div>
                   </div>
@@ -364,16 +364,16 @@ export function Hero({
                         </Badge>
                       </div>
 
-                      <div className="rounded-xl border border-border/80 bg-[#120E08] p-3 space-y-1.5 text-xs">
+                      <div className="rounded-xl border border-border/80 bg-surface-inset p-3 space-y-1.5 text-xs">
                         <div className="font-display font-semibold text-foreground">
                           Candela GentleMax Pro Plus
                         </div>
-                        <p className="text-terra-gold-light/90 leading-relaxed">
+                        <p className="text-terra-ink/90 leading-relaxed">
                           Dual-wavelength laser hair removal system documented in the clinic Laser schedule alongside clinic availability notes.
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/60 px-3 py-1.5 text-[11px] text-foreground-muted">
+                      <div className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background-secondary/70 px-3 py-1.5 text-[11px] text-foreground-muted">
                         <span className="inline-flex items-center gap-1.5 truncate">
                           <FileSpreadsheet className="h-3.5 w-3.5 text-primary shrink-0" />
                           <span>Laser · Cell A15:A19 (gid=326362711)</span>

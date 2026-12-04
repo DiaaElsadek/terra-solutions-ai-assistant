@@ -47,7 +47,7 @@ export function CompanyIntro() {
               ].map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-sm text-terra-gold-light"
+                  className="flex items-start gap-2.5 text-sm text-terra-ink"
                 >
                   <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                   <span>{point}</span>
@@ -88,7 +88,7 @@ export function CompanyIntro() {
               {clinics.map((clinic) => (
                 <div
                   key={clinic.id}
-                  className="rounded-xl border border-border bg-background-tertiary/70 p-4"
+                  className="rounded-xl border border-border bg-background-secondary/80 dark:bg-background-tertiary/70 p-4"
                 >
                   <div className="font-display text-sm font-semibold text-primary">
                     {clinic.name}

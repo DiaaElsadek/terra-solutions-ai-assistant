@@ -148,7 +148,7 @@ export function ChatWorkspace() {
         {storageWarning && (
           <div
             role="alert"
-            className="flex items-center gap-2 bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-xs text-amber-200"
+            className="flex items-center gap-2 bg-amber-500/12 border-b border-amber-600/25 px-4 py-2 text-xs text-amber-900 dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-200"
           >
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>{storageWarning}</span>

@@ -76,7 +76,7 @@ export function ConversationItem({
             commitRename();
           }}
           aria-label="Save title"
-          className="p-1 text-emerald-400 hover:text-emerald-300"
+          className="p-1 text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
         >
           <Check className="h-3.5 w-3.5" />
         </button>
@@ -142,7 +142,7 @@ export function ConversationItem({
           onClick={() => onRequestDelete(conversation.id, conversation.title)}
           aria-label={`Delete ${conversation.title}`}
           title="Delete"
-          className="p-1 rounded hover:bg-background-tertiary text-foreground-muted hover:text-red-400 transition-colors"
+          className="p-1 rounded hover:bg-background-tertiary text-foreground-muted hover:text-red-600 dark:hover:text-red-400 transition-colors"
         >
           <Trash2 className="h-3 w-3" />
         </button>

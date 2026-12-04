@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { AuthProvider } from "@/lib/auth/context";
 import { AppEntranceLoader } from "@/components/branding/AppEntranceLoader";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { THEME_INIT_SCRIPT } from "@/lib/theme/theme-script";
 import "./globals.css";
 
 const inter = Inter({
@@ -42,9 +44,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       dir="ltr"
+      data-theme="dark"
       className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexArabic.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: THEME_INIT_SCRIPT,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <script
           dangerouslySetInnerHTML={{
@@ -52,10 +62,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "try{if(!sessionStorage.getItem('terra_v1_intro_shown')){document.documentElement.dataset.terraIntro='pending'}}catch{}",
           }}
         />
-        <AuthProvider>
-          <AppEntranceLoader />
-          {children}
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <AppEntranceLoader />
+            {children}
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

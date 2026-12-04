@@ -81,7 +81,7 @@ export function ResponseTable({
           <p
             dir={titleDir}
             className={clsx(
-              "text-xs font-display font-semibold text-terra-gold-light tracking-wide",
+              "text-xs font-display font-semibold text-terra-ink tracking-wide",
               dirAlignClass(titleDir)
             )}
           >
@@ -99,8 +99,8 @@ export function ResponseTable({
         >
           {tableCopied ? (
             <>
-              <Check className="h-3 w-3 text-emerald-400" />
-              <span className="text-emerald-400">Table copied</span>
+              <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+              <span className="text-emerald-600 dark:text-emerald-400">Table copied</span>
             </>
           ) : (
             <>
@@ -111,9 +111,9 @@ export function ResponseTable({
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-border/80 bg-[#120E08] terra-subtle-shadow">
+      <div className="overflow-x-auto rounded-xl border border-border/80 bg-surface-inset terra-subtle-shadow">
         <table dir={tableDir} className="w-full text-[13px] border-collapse">
-          <thead className="bg-[#1B150B] text-terra-gold-pale border-b border-border/85">
+          <thead className="bg-surface-inset-header text-terra-ink-soft border-b border-border/85">
             <tr>
               {cols.map((col) => {
                 const thLabel = sanitizePlainText(col.label);
@@ -141,7 +141,7 @@ export function ResponseTable({
             {rows.map((row, rIdx) => (
               <tr
                 key={rIdx}
-                className="odd:bg-transparent even:bg-white/[0.015] hover:bg-background-tertiary/55 transition-colors duration-100"
+                className="odd:bg-transparent even:bg-foreground/[0.025] dark:even:bg-white/[0.015] hover:bg-background-tertiary/55 transition-colors duration-100"
               >
                 {cols.map((col, cIdx) => {
                   const rawCell = row?.[col.key];
@@ -164,7 +164,7 @@ export function ResponseTable({
                           ? "text-foreground-muted/40"
                           : cIdx === 0
                           ? "font-medium text-foreground"
-                          : "text-terra-gold-light",
+                          : "text-terra-ink",
                         col.align === "center"
                           ? "text-center"
                           : col.align === "end"

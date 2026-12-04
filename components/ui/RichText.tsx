@@ -26,16 +26,16 @@ const EMOJI_TOKEN_REGEX =
 
 const SEMANTIC_SPAN_STYLES: Record<InlineSemanticTag, string> = {
   important:
-    "inline-block rounded-md bg-primary/14 px-1.5 py-px mx-0.5 border border-primary/28 text-terra-gold-light font-medium",
+    "inline-block rounded-md bg-primary/12 px-1.5 py-px mx-0.5 border border-primary/28 text-terra-ink font-medium dark:bg-primary/14",
   success:
-    "inline-block rounded-md bg-emerald-500/12 px-1.5 py-px mx-0.5 border border-emerald-500/28 text-emerald-300 font-medium",
+    "inline-block rounded-md bg-emerald-500/12 px-1.5 py-px mx-0.5 border border-emerald-600/25 text-emerald-700 font-medium dark:border-emerald-500/28 dark:text-emerald-300",
   warning:
-    "inline-block rounded-md bg-amber-500/14 px-1.5 py-px mx-0.5 border border-amber-500/30 text-amber-200 font-medium",
+    "inline-block rounded-md bg-amber-500/12 px-1.5 py-px mx-0.5 border border-amber-600/25 text-amber-800 font-medium dark:bg-amber-500/14 dark:border-amber-500/30 dark:text-amber-200",
   danger:
-    "inline-block rounded-md bg-red-500/14 px-1.5 py-px mx-0.5 border border-red-500/30 text-red-200 font-medium",
+    "inline-block rounded-md bg-red-500/10 px-1.5 py-px mx-0.5 border border-red-600/25 text-red-700 font-medium dark:bg-red-500/14 dark:border-red-500/30 dark:text-red-200",
   info:
-    "inline-block rounded-md bg-sky-500/12 px-1.5 py-px mx-0.5 border border-sky-500/28 text-sky-200 font-medium",
-  muted: "text-foreground-muted/80",
+    "inline-block rounded-md bg-sky-500/10 px-1.5 py-px mx-0.5 border border-sky-600/25 text-sky-700 font-medium dark:bg-sky-500/12 dark:border-sky-500/28 dark:text-sky-200",
+  muted: "text-foreground-muted/85",
 };
 
 function renderEmojiAsLucide(token: string, key: string | number): ReactNode {
@@ -47,7 +47,7 @@ function renderEmojiAsLucide(token: string, key: string | number): ReactNode {
         <CheckCircle2
           key={key}
           aria-label="Allowed"
-          className={`h-3.5 w-3.5 text-emerald-400 ${baseClass}`}
+          className={`h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 ${baseClass}`}
         />
       );
     case "❌":
@@ -55,7 +55,7 @@ function renderEmojiAsLucide(token: string, key: string | number): ReactNode {
         <XCircle
           key={key}
           aria-label="Not allowed"
-          className={`h-3.5 w-3.5 text-red-400 ${baseClass}`}
+          className={`h-3.5 w-3.5 text-red-600 dark:text-red-400 ${baseClass}`}
         />
       );
     case "✔":
@@ -73,7 +73,7 @@ function renderEmojiAsLucide(token: string, key: string | number): ReactNode {
         <AlertTriangle
           key={key}
           aria-label="Warning"
-          className={`h-3.5 w-3.5 text-amber-400 ${baseClass}`}
+          className={`h-3.5 w-3.5 text-amber-600 dark:text-amber-400 ${baseClass}`}
         />
       );
     case "🔸":

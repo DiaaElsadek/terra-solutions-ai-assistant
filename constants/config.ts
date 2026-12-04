@@ -32,6 +32,8 @@ export const STORAGE_KEYS = {
   authSession: "terra_v1_auth_session",
   /** JSON-serialised UserPreferences. */
   preferences: "terra_v1_preferences",
+  /** Persisted UI color theme ("light" | "dark"). */
+  theme: "terra_v1_theme",
   /** Schema version marker for migration detection. */
   schemaVersion: "terra_v1_schema_version",
 } as const;

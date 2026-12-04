@@ -93,7 +93,7 @@ export function SourceReferenceTray({
                         rel="noopener noreferrer"
                         title={`Move to ${src.sheet || src.category} ${cellBadge || "row"} in Google Sheets`}
                         aria-label={`Open ${src.title} (${cellBadge || "row"}) in Google Sheets`}
-                        className="inline-flex min-w-0 flex-1 items-center gap-1.5 px-2.5 py-1 text-[11px] text-terra-gold-pale hover:text-foreground transition-colors"
+                        className="inline-flex min-w-0 flex-1 items-center gap-1.5 px-2.5 py-1 text-[11px] text-terra-ink-soft hover:text-foreground transition-colors"
                       >
                         <span className="text-primary font-medium truncate max-w-[105px] sm:max-w-[135px]">
                           {src.sheet || src.category}
@@ -113,7 +113,7 @@ export function SourceReferenceTray({
                         type="button"
                         onClick={() => onInspectSource(src)}
                         title="Inspect source record details"
-                        className="inline-flex min-w-0 flex-1 items-center gap-1.5 px-2.5 py-1 text-[11px] text-terra-gold-pale hover:text-foreground transition-colors cursor-pointer"
+                        className="inline-flex min-w-0 flex-1 items-center gap-1.5 px-2.5 py-1 text-[11px] text-terra-ink-soft hover:text-foreground transition-colors cursor-pointer"
                       >
                         <span className="text-primary font-medium truncate max-w-[105px] sm:max-w-[135px]">
                           {src.sheet || src.category}
@@ -149,7 +149,7 @@ export function SourceReferenceTray({
 
       {hasExternal && externalSources && (
         <div className="pt-1 flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-sky-300 me-1">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-sky-700 dark:text-sky-300 me-1">
             <Globe className="h-3 w-3" />
             External Reference (Non-Policy):
           </span>
@@ -158,7 +158,7 @@ export function SourceReferenceTray({
               key={`ext-${idx}`}
               type="button"
               onClick={() => onInspectSource(src)}
-              className="inline-flex items-center gap-1 rounded-md bg-sky-500/10 border border-sky-500/30 hover:border-sky-400 px-2 py-0.5 text-[11px] text-sky-200 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md bg-sky-500/10 border border-sky-600/25 hover:border-sky-500 px-2 py-0.5 text-[11px] text-sky-800 dark:border-sky-500/30 dark:hover:border-sky-400 dark:text-sky-200 transition-colors cursor-pointer"
             >
               <span className="truncate max-w-[180px]">{src.title}</span>
             </button>

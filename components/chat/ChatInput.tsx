@@ -97,7 +97,7 @@ export function ChatInput({
                 : "Ask about services, prices, devices, clinics, or safety… (اسأل بالعربي أو الإنجليزي)"
             }
             aria-label="Message Terra Solutions Assistant"
-            className="flex-1 resize-none bg-transparent py-1.5 text-sm text-foreground placeholder:text-foreground-muted/50 focus:outline-none disabled:opacity-60 max-h-[168px] leading-relaxed"
+            className="flex-1 resize-none bg-transparent py-1.5 text-sm text-foreground placeholder:text-foreground-muted/65 focus:outline-none disabled:opacity-60 max-h-[168px] leading-relaxed"
           />
 
           {isGenerating ? (
@@ -149,7 +149,9 @@ export function ChatInput({
               <span
                 className={clsx(
                   "font-mono tabular-nums",
-                  overLimit ? "text-red-400 font-semibold" : "text-amber-300"
+                  overLimit
+                    ? "text-red-600 dark:text-red-400 font-semibold"
+                    : "text-amber-700 dark:text-amber-300"
                 )}
               >
                 {remaining} chars left

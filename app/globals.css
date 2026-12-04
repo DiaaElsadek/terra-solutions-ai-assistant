@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
-:root {
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
   /* ═══════════════════════════════════════════════
      Terra Solutions — Brand Palette
      Source: terrasolutions.me visual identity
@@ -14,7 +19,79 @@
   --terra-dark-700: #221C10;
   --terra-dark-800: #161209;
 
-  /* ── Semantic Surface & Text Tokens ── */
+  /* ── Semantic Surface & Text Tokens (Light Mode — Warm Alabaster & Burnished Gold) ── */
+  --background: #FBF9F4;
+  --background-secondary: #F3EFE4;
+  --background-tertiary: #EAE3D2;
+  --foreground: #1B160C;
+  --foreground-muted: #594E3B;
+  --foreground-subtle: #7C6B4B;
+
+  --primary: #8F7028;
+  --primary-hover: #7A5E1E;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #EFE9DA;
+  --secondary-foreground: #3A2F1B;
+
+  --accent: #A98142;
+  --accent-hover: #8F6B32;
+  --accent-foreground: #FFFFFF;
+
+  --muted: #EFE9DA;
+  --muted-foreground: #594E3B;
+
+  --border: rgba(138, 111, 46, 0.18);
+  --border-hover: rgba(138, 111, 46, 0.38);
+  --border-subtle: rgba(138, 111, 46, 0.11);
+  --input: rgba(138, 111, 46, 0.22);
+  --input-bg: #FFFFFF;
+  --ring: rgba(143, 112, 40, 0.45);
+
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --success: #15803D;
+  --success-foreground: #FFFFFF;
+  --warning: #B45309;
+  --warning-foreground: #FFFFFF;
+
+  --card: #FFFFFF;
+  --card-hover: #FAF6EC;
+  --card-foreground: #1B160C;
+  --popover: #FFFFFF;
+  --popover-foreground: #1B160C;
+  --surface-elevated: #FFFFFF;
+  --surface-inset: #F6F2E8;
+  --surface-inset-header: #ECE5D3;
+
+  --sidebar: #F5F1E6;
+  --sidebar-foreground: #4A4030;
+  --sidebar-hover: #EBE4D2;
+  --sidebar-active: #E3DAC2;
+
+  --user-bubble: #F2EBD9;
+  --user-bubble-foreground: #2B2212;
+  --ai-bubble: #FFFFFF;
+  --ai-bubble-foreground: #241D11;
+
+  --terra-ink: #5F481A;
+  --terra-ink-soft: #755A22;
+  --overlay-backdrop: rgba(27, 22, 12, 0.48);
+
+  --shadow-subtle: 0 4px 16px -6px rgba(42, 32, 12, 0.08), 0 1px 3px rgba(42, 32, 12, 0.05);
+  --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 28px -14px rgba(42, 32, 12, 0.12), 0 2px 6px -1px rgba(42, 32, 12, 0.05);
+  --shimmer-edge: rgba(143, 112, 40, 0.11);
+  --shimmer-peak: rgba(143, 112, 40, 0.34);
+  --selection-bg: rgba(143, 112, 40, 0.22);
+
+  --ease-terra: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"],
+:root.dark {
+  color-scheme: dark;
+
+  /* ── Semantic Surface & Text Tokens (Dark Mode — Signature Obsidian & Terra Gold) ── */
   --background: #0D0B07;
   --background-secondary: #161209;
   --background-tertiary: #221C10;
@@ -26,6 +103,9 @@
   --primary-hover: #D8C088;
   --primary-foreground: #161209;
 
+  --secondary: #221C10;
+  --secondary-foreground: #EAE0C3;
+
   --accent: #A98142;
   --accent-hover: #C99F5F;
   --accent-foreground: #FFFFFF;
@@ -35,6 +115,8 @@
 
   --border: rgba(203, 179, 106, 0.14);
   --border-hover: rgba(203, 179, 106, 0.32);
+  --border-subtle: rgba(203, 179, 106, 0.1);
+  --input: rgba(203, 179, 106, 0.18);
   --input-bg: rgba(203, 179, 106, 0.06);
   --ring: rgba(203, 179, 106, 0.55);
 
@@ -48,21 +130,31 @@
   --card: #161209;
   --card-hover: #221C10;
   --card-foreground: #FFFFFF;
+  --popover: #161209;
+  --popover-foreground: #FFFFFF;
   --surface-elevated: #141009;
-  --surface-inset: #100D07;
-  --border-subtle: rgba(203, 179, 106, 0.1);
+  --surface-inset: #120E08;
+  --surface-inset-header: #1B150B;
 
   --sidebar: #0B0905;
   --sidebar-foreground: #CFC5AE;
   --sidebar-hover: #161209;
   --sidebar-active: #221C10;
 
-  --user-bubble: #CBB36A;
-  --user-bubble-foreground: #161209;
+  --user-bubble: #231B0E;
+  --user-bubble-foreground: #EAE0C3;
   --ai-bubble: #161209;
   --ai-bubble-foreground: #EAE0C3;
 
-  --ease-terra: cubic-bezier(0.22, 1, 0.36, 1);
+  --terra-ink: #EAE0C3;
+  --terra-ink-soft: #D8C088;
+  --overlay-backdrop: rgba(0, 0, 0, 0.72);
+
+  --shadow-subtle: 0 10px 30px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(203, 179, 106, 0.08);
+  --shadow-panel: inset 0 1px 0 rgba(234, 224, 195, 0.045), 0 12px 32px -14px rgba(0, 0, 0, 0.65);
+  --shimmer-edge: rgba(203, 179, 106, 0.12);
+  --shimmer-peak: rgba(203, 179, 106, 0.48);
+  --selection-bg: rgba(203, 179, 106, 0.28);
 }
 
 /* ═══════════════════════════════════════════════
@@ -80,6 +172,9 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
 
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
@@ -89,6 +184,7 @@
 
   --color-border: var(--border);
   --color-border-hover: var(--border-hover);
+  --color-input: var(--input);
   --color-input-bg: var(--input-bg);
   --color-ring: var(--ring);
 
@@ -102,6 +198,11 @@
   --color-card: var(--card);
   --color-card-hover: var(--card-hover);
   --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-inset-header: var(--surface-inset-header);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -112,6 +213,9 @@
   --color-user-bubble-foreground: var(--user-bubble-foreground);
   --color-ai-bubble: var(--ai-bubble);
   --color-ai-bubble-foreground: var(--ai-bubble-foreground);
+
+  --color-terra-ink: var(--terra-ink);
+  --color-terra-ink-soft: var(--terra-ink-soft);
 
   --color-terra-gold: var(--terra-gold);
   --color-terra-gold-deep: var(--terra-gold-deep);
@@ -155,8 +259,24 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(203, 179, 106, 0.28);
+  background: var(--selection-bg);
   color: var(--foreground);
+}
+
+/* Smooth interactive theme transition (never runs on initial load, honors reduced-motion) */
+html[data-theme-switching="true"] body,
+html[data-theme-switching="true"] header,
+html[data-theme-switching="true"] nav,
+html[data-theme-switching="true"] aside,
+html[data-theme-switching="true"] main,
+html[data-theme-switching="true"] footer,
+html[data-theme-switching="true"] section,
+html[data-theme-switching="true"] .terra-panel {
+  transition:
+    background-color 220ms var(--ease-terra),
+    color 220ms var(--ease-terra),
+    border-color 220ms var(--ease-terra),
+    box-shadow 220ms var(--ease-terra);
 }
 
 /* Focus */
@@ -210,9 +330,9 @@ body {
 .terra-shimmer {
   background: linear-gradient(
     90deg,
-    rgba(203, 179, 106, 0.12) 0%,
-    rgba(203, 179, 106, 0.48) 50%,
-    rgba(203, 179, 106, 0.12) 100%
+    var(--shimmer-edge) 0%,
+    var(--shimmer-peak) 50%,
+    var(--shimmer-edge) 100%
   );
   background-size: 200% 100%;
   animation: terra-shimmer-line 1.6s linear infinite;
@@ -245,15 +365,22 @@ body {
 }
 
 .terra-subtle-shadow {
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(203, 179, 106, 0.08);
+  box-shadow: var(--shadow-subtle);
 }
 
 .terra-panel {
   background-color: var(--surface-elevated);
   border: 1px solid var(--border);
-  box-shadow:
-    inset 0 1px 0 rgba(234, 224, 195, 0.045),
-    0 12px 32px -14px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--shadow-panel);
+}
+
+.terra-brand-wordmark {
+  filter: brightness(0.68) contrast(1.18) saturate(1.12);
+}
+
+:root[data-theme="dark"] .terra-brand-wordmark,
+:root.dark .terra-brand-wordmark {
+  filter: none;
 }
 
 .terra-tabular {
@@ -268,7 +395,7 @@ html[data-terra-intro="pending"]::before {
   position: fixed;
   inset: 0;
   z-index: 99;
-  background-color: #0d0b07;
+  background-color: var(--background);
   pointer-events: all;
 }
 

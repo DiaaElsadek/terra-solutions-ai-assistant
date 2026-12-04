@@ -65,7 +65,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
           className={clsx(
-            "w-full h-11 rounded-lg bg-input-bg border text-sm text-foreground placeholder:text-foreground-muted/50 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ring",
+            "w-full h-11 rounded-lg bg-input-bg border text-sm text-foreground placeholder:text-foreground-muted/65 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ring",
             leftIcon ? "ps-10" : "ps-3.5",
             isPassword ? "pe-10" : "pe-3.5",
             error
@@ -91,11 +91,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         )}
       </div>
       {error ? (
-        <p id={errorId} role="alert" className="text-xs text-red-400">
+        <p id={errorId} role="alert" className="text-xs text-red-600 dark:text-red-400">
           {error}
         </p>
       ) : helperText ? (
-        <p className="text-xs text-foreground-muted/70">{helperText}</p>
+        <p className="text-xs text-foreground-muted/75">{helperText}</p>
       ) : null}
     </div>
   );

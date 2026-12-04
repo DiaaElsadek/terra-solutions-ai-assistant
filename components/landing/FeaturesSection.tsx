@@ -90,7 +90,7 @@ export function FeaturesSection() {
                   </span>
                   <span
                     dir="rtl"
-                    className="text-[11px] font-medium text-terra-gold-pale/85"
+                    className="text-[11px] font-medium text-terra-ink-soft"
                   >
                     {cap.titleAr}
                   </span>

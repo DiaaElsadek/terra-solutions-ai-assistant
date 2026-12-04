@@ -134,7 +134,7 @@ export function Sidebar({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search chats… (/)"
             aria-label="Search conversations"
-            className="w-full h-9 rounded-lg bg-background-secondary border border-border ps-8 pe-7 text-xs text-foreground placeholder:text-foreground-muted/50 focus:outline-none focus:border-primary"
+            className="w-full h-9 rounded-lg bg-card dark:bg-background-secondary border border-border ps-8 pe-7 text-xs text-foreground placeholder:text-foreground-muted/65 focus:outline-none focus:border-primary"
           />
           {searchQuery && (
             <button
@@ -189,7 +189,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => setClearAllOpen(true)}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-foreground-muted hover:text-red-400 hover:bg-background-tertiary transition-colors"
+            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-foreground-muted hover:text-red-600 dark:hover:text-red-400 hover:bg-background-tertiary transition-colors"
             title="Clear all saved conversations"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -293,7 +293,7 @@ export function Sidebar({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-[var(--overlay-backdrop)] backdrop-blur-xs"
             onClick={onCloseMobile}
             aria-hidden="true"
           />

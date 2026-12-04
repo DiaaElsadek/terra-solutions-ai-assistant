@@ -433,7 +433,7 @@ export function AIResponseRenderer({
                   <p
                     dir={titleDir}
                     className={clsx(
-                      "text-xs font-display font-semibold text-terra-gold-pale tracking-wide",
+                      "text-xs font-display font-semibold text-terra-ink-soft tracking-wide",
                       dirAlignClass(titleDir)
                     )}
                   >
@@ -570,7 +570,7 @@ export function AIResponseRenderer({
                 key={idx}
                 dir={quoteDir}
                 className={clsx(
-                  "rounded-xl border-s-2 border-primary bg-background-secondary/65 px-4 py-3 text-xs sm:text-[13px] text-terra-gold-pale flex items-start gap-2.5",
+                  "rounded-xl border-s-2 border-primary bg-background-secondary/80 dark:bg-background-secondary/65 px-4 py-3 text-xs sm:text-[13px] text-terra-ink-soft flex items-start gap-2.5",
                   dirAlignClass(quoteDir)
                 )}
               >
@@ -640,7 +640,7 @@ export function AIResponseRenderer({
                             rel="noopener noreferrer"
                             title={`Move to ${item.sheetName || "sheet"} ${coordLabel || "row"} in Google Sheets`}
                             aria-label={`Open ${item.title || item.fileName} (${coordLabel || "row"}) in Google Sheets`}
-                            className="inline-flex min-w-0 flex-1 items-center gap-1 px-2 py-0.5 text-[11px] text-terra-gold-pale hover:text-foreground transition-colors"
+                            className="inline-flex min-w-0 flex-1 items-center gap-1 px-2 py-0.5 text-[11px] text-terra-ink-soft hover:text-foreground transition-colors"
                           >
                             <span className="truncate max-w-[170px]">
                               {sanitizePlainText(item.title || item.fileName)}
@@ -662,7 +662,7 @@ export function AIResponseRenderer({
                             type="button"
                             onClick={() => onSelectSource?.(item)}
                             title="Inspect spreadsheet row and highlighted cell"
-                            className="inline-flex min-w-0 flex-1 items-center gap-1 px-2 py-0.5 text-[11px] text-terra-gold-pale hover:text-foreground transition-colors cursor-pointer"
+                            className="inline-flex min-w-0 flex-1 items-center gap-1 px-2 py-0.5 text-[11px] text-terra-ink-soft hover:text-foreground transition-colors cursor-pointer"
                           >
                             <span className="truncate max-w-[170px]">
                               {sanitizePlainText(item.title || item.fileName)}

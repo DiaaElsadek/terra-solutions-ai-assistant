@@ -68,8 +68,8 @@ export function SuggestedPrompts({
               className={clsx(
                 "rounded-full border px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer",
                 isSelected
-                  ? "border-primary/50 bg-primary/14 text-terra-gold-light"
-                  : "border-border/80 bg-background-secondary/70 text-foreground-muted hover:border-primary/30 hover:text-foreground"
+                  ? "border-primary/50 bg-primary/14 text-terra-ink"
+                  : "border-border/80 bg-card/85 dark:bg-background-secondary/70 text-foreground-muted hover:border-primary/30 hover:text-foreground"
               )}
             >
               {category.label}
@@ -88,7 +88,7 @@ export function SuggestedPrompts({
               type="button"
               disabled={disabled}
               onClick={() => onSelect(prompt.query)}
-              className="group flex items-start gap-3 rounded-xl border border-border/80 bg-background-secondary/65 p-3.5 text-start transition-all duration-150 hover:border-primary/45 hover:bg-background-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer terra-subtle-shadow"
+              className="group flex items-start gap-3 rounded-xl border border-border/80 bg-card/90 dark:bg-background-secondary/65 p-3.5 text-start transition-all duration-150 hover:border-primary/45 hover:bg-card-hover dark:hover:bg-background-tertiary/90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer terra-subtle-shadow"
             >
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-colors group-hover:border-primary/40 group-hover:bg-primary/15">
                 <Icon className="h-4 w-4" />
@@ -103,7 +103,7 @@ export function SuggestedPrompts({
                 </span>
                 <span
                   dir="auto"
-                  className="block text-[13px] font-medium text-foreground leading-snug group-hover:text-terra-gold-light transition-colors"
+                  className="block text-[13px] font-medium text-foreground leading-snug group-hover:text-terra-ink transition-colors"
                 >
                   {prompt.textAr}
                 </span>

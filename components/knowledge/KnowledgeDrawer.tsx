@@ -124,12 +124,12 @@ export function KnowledgeDrawer({
       aria-label="Knowledge Base Explorer"
     >
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+        className="fixed inset-0 bg-[var(--overlay-backdrop)] backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="terra-drawer-in relative z-10 flex h-full w-full max-w-lg flex-col border-s border-border bg-background-secondary shadow-2xl">
+      <div className="terra-drawer-in relative z-10 flex h-full w-full max-w-lg flex-col border-s border-border bg-card dark:bg-background-secondary shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/80 px-5 py-4">
           <div>
@@ -200,7 +200,7 @@ export function KnowledgeDrawer({
 
             <div
               dir="auto"
-              className="rounded-xl border border-border bg-background-tertiary/70 p-3.5 text-xs text-terra-gold-light whitespace-pre-wrap leading-relaxed"
+              className="rounded-xl border border-border bg-background-secondary/70 dark:bg-background-tertiary/70 p-3.5 text-xs text-terra-ink whitespace-pre-wrap leading-relaxed"
             >
               <RichText text={detailRecord.description} />
             </div>
@@ -403,7 +403,7 @@ export function KnowledgeDrawer({
                       <strong>Services:</strong> {clinic.services.join(", ")}
                     </p>
                     {clinic.devices.map((d, idx) => (
-                      <p key={idx} className="text-[11px] text-terra-gold-light">
+                      <p key={idx} className="text-[11px] text-terra-ink">
                         • {d.device} ({d.service})
                       </p>
                     ))}
@@ -426,7 +426,7 @@ export function KnowledgeDrawer({
                           );
                           onClose();
                         }}
-                        className="text-[11px] font-medium text-terra-gold-pale hover:underline"
+                        className="text-[11px] font-medium text-terra-ink-soft hover:underline"
                       >
                         Ask in Chat
                       </button>
@@ -441,7 +441,7 @@ export function KnowledgeDrawer({
                 records.map((record) => (
                   <div
                     key={record.id}
-                    className="rounded-xl border border-border bg-background-tertiary/70 p-3.5 space-y-2"
+                    className="rounded-xl border border-border bg-background-secondary/60 dark:bg-background-tertiary/70 p-3.5 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <button

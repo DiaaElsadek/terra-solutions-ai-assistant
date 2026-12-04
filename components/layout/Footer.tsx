@@ -21,7 +21,7 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <h3 className="font-display text-sm font-semibold text-terra-gold-light uppercase tracking-wider mb-3">
+            <h3 className="font-display text-sm font-semibold text-terra-ink uppercase tracking-wider mb-3">
               Navigation
             </h3>
             <ul className="space-y-2 text-sm">
@@ -48,7 +48,7 @@ export function Footer() {
 
           {/* Access */}
           <div>
-            <h3 className="font-display text-sm font-semibold text-terra-gold-light uppercase tracking-wider mb-3">
+            <h3 className="font-display text-sm font-semibold text-terra-ink uppercase tracking-wider mb-3">
               Agent Access
             </h3>
             <ul className="space-y-2 text-sm">

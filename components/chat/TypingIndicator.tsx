@@ -29,7 +29,7 @@ export function TypingIndicator() {
         </div>
 
         <div
-          className="rounded-xl border border-border/60 bg-[#120E08] p-3.5 space-y-2.5 max-w-lg"
+          className="rounded-xl border border-border/75 bg-surface-inset p-3.5 space-y-2.5 max-w-lg"
           aria-hidden="true"
         >
           <div className="h-2.5 rounded-full terra-shimmer w-2/5" />

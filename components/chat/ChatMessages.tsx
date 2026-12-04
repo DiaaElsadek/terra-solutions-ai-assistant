@@ -59,7 +59,7 @@ export function ChatMessages({
           </h2>
           <p
             dir="rtl"
-            className="mt-1.5 text-[13.5px] sm:text-sm text-terra-gold-light/90 max-w-xl leading-relaxed"
+            className="mt-1.5 text-[13.5px] sm:text-sm text-terra-ink/90 max-w-xl leading-relaxed"
           >
             استرجاع فوري للأسعار الموثقة، العروض، مواصفات الأجهزة، وقواعد الحمل والرضاعة أثناء المكالمة.
           </p>

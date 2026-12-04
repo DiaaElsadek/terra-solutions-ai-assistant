@@ -42,7 +42,7 @@ export function Avatar({
     <div
       aria-hidden="true"
       className={clsx(
-        "shrink-0 rounded-xl bg-background-tertiary border border-border-hover text-terra-gold-light font-semibold flex items-center justify-center",
+        "shrink-0 rounded-xl bg-background-tertiary border border-border-hover text-terra-ink font-semibold flex items-center justify-center",
         sizeClass,
         className
       )}

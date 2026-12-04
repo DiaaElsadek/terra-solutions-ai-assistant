@@ -159,12 +159,12 @@ export function TerraAnimatedLoader({
       {/* Subtle architectural vignette and ambient gold aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgba(22,18,9,0.5)_0%,#0D0B07_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgba(243,239,228,0.65)_0%,var(--background)_100%)] dark:bg-[radial-gradient(ellipse_55%_45%_at_50%_50%,rgba(22,18,9,0.5)_0%,#0D0B07_100%)]"
       />
       <div
         aria-hidden="true"
         className={clsx(
-          "pointer-events-none absolute h-[320px] w-[480px] max-w-[90vw] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(203,179,106,0.11)_0%,rgba(203,179,106,0.03)_42%,transparent_72%)]",
+          "pointer-events-none absolute h-[320px] w-[480px] max-w-[90vw] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(143,112,40,0.16)_0%,rgba(143,112,40,0.04)_42%,transparent_72%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(203,179,106,0.11)_0%,rgba(203,179,106,0.03)_42%,transparent_72%)]",
           !reducedMotion && "terra-intro-glow"
         )}
       />

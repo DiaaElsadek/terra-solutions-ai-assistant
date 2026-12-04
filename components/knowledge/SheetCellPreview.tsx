@@ -136,8 +136,8 @@ export function SheetCellPreview({
                   className={clsx(
                     "transition-colors",
                     r.isTarget
-                      ? "bg-primary/15 text-terra-gold-light"
-                      : "text-foreground-muted/80 hover:bg-background-tertiary/40"
+                      ? "bg-primary/15 text-terra-ink"
+                      : "text-foreground-muted/85 hover:bg-background-tertiary/40"
                   )}
                 >
                   <td

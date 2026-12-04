@@ -109,8 +109,8 @@ export function ProductsExplorerClient({
               className={clsx(
                 "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 isSelected
-                  ? "border-primary/50 bg-primary/14 text-terra-gold-light"
-                  : "border-border bg-background px-3.5 text-foreground-muted hover:border-primary/35 hover:text-foreground"
+                  ? "border-primary/50 bg-primary/14 text-terra-ink"
+                  : "border-border bg-card dark:bg-background px-3.5 text-foreground-muted hover:border-primary/35 hover:text-foreground"
               )}
             >
               {g.label}
@@ -145,7 +145,7 @@ export function ProductsExplorerClient({
                     <h3 className="font-display text-sm sm:text-[15px] font-semibold text-foreground group-hover:text-primary transition-colors">
                       {cat.nameEn}
                     </h3>
-                    <span className="text-xs font-medium text-terra-gold-pale shrink-0" dir="rtl">
+                    <span className="text-xs font-medium text-terra-ink-soft shrink-0" dir="rtl">
                       {cat.nameAr}
                     </span>
                   </div>
@@ -159,7 +159,7 @@ export function ProductsExplorerClient({
                     {catHighlights.slice(0, 4).map((item) => (
                       <span
                         key={item}
-                        className="rounded-md bg-background px-2 py-0.5 text-[11px] text-foreground-muted border border-border/80"
+                        className="rounded-md bg-background-secondary/80 dark:bg-background px-2 py-0.5 text-[11px] text-foreground-muted border border-border/80"
                       >
                         {item}
                       </span>

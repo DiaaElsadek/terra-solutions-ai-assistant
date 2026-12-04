@@ -39,7 +39,7 @@ export function BrandLogo({
         height={76}
         unoptimized
         priority={priority}
-        className={clsx(SIZE_CLASSES[size], "shrink-0 object-contain")}
+        className={clsx(SIZE_CLASSES[size], "shrink-0 object-contain terra-brand-wordmark")}
       />
       {!compact && subtitle && (
         <span

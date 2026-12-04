@@ -126,7 +126,7 @@ export function SignUpForm() {
         >
           <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" />
           <span>
-            <strong className="text-terra-gold-light">Local Browser Session:</strong>{" "}
+            <strong className="text-terra-ink">Local Browser Session:</strong>{" "}
             Account data is hashed (SHA-256) and stored on this device only. Plaintext passwords are never saved.
           </span>
         </div>
@@ -134,7 +134,7 @@ export function SignUpForm() {
         {formError && (
           <div
             role="alert"
-            className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-300 flex items-start gap-2.5"
+            className="mb-5 rounded-xl border border-red-600/30 bg-red-500/10 p-3 text-xs text-red-700 dark:border-red-500/40 dark:text-red-300 flex items-start gap-2.5"
           >
             <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
             <span>{formError}</span>
@@ -146,7 +146,7 @@ export function SignUpForm() {
             role="status"
             className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-5 text-center space-y-2"
           >
-            <CheckCircle2 className="h-8 w-8 text-emerald-400 mx-auto" />
+            <CheckCircle2 className="h-8 w-8 text-emerald-600 dark:text-emerald-400 mx-auto" />
             <h2 className="font-display text-base font-semibold text-foreground">
               Account created successfully
             </h2>

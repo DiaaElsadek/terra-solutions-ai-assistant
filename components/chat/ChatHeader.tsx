@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { TerraMark } from "@/components/branding/TerraMark";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { BRAND } from "@/constants/brand";
 
 interface ChatHeaderProps {
@@ -120,6 +121,8 @@ export function ChatHeader({
             <span className="hidden sm:inline">Clear</span>
           </Button>
         )}
+
+        <ThemeToggle size="sm" />
       </div>
     </header>
   );

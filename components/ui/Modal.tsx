@@ -48,12 +48,12 @@ export function Modal({
       aria-labelledby="modal-title"
     >
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+        className="fixed inset-0 bg-[var(--overlay-backdrop)] backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full ${MODAL_SIZES[size]} rounded-xl bg-background-secondary border border-border-hover p-6 shadow-2xl terra-animate-in`}
+        className={`relative z-10 w-full ${MODAL_SIZES[size]} rounded-xl bg-card border border-border-hover p-6 shadow-2xl terra-animate-in`}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>

@@ -50,8 +50,8 @@ export function MessageActions({
         >
           {copied ? (
             <>
-              <Check className="h-3 w-3 text-emerald-400" />
-              <span className="text-emerald-400">Copied</span>
+              <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+              <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
             </>
           ) : (
             <>
@@ -70,8 +70,8 @@ export function MessageActions({
           >
             {highlightsCopied ? (
               <>
-                <Check className="h-3 w-3 text-emerald-400" />
-                <span className="text-emerald-400">Key details copied</span>
+                <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                <span className="text-emerald-600 dark:text-emerald-400">Key details copied</span>
               </>
             ) : (
               <>
@@ -110,7 +110,7 @@ export function MessageActions({
             className={clsx(
               "p-1 rounded-md transition-colors cursor-pointer",
               feedback === "up"
-                ? "text-emerald-400 bg-emerald-500/12"
+                ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/12"
                 : "text-foreground-muted/70 hover:text-foreground hover:bg-background-tertiary"
             )}
           >
@@ -125,7 +125,7 @@ export function MessageActions({
             className={clsx(
               "p-1 rounded-md transition-colors cursor-pointer",
               feedback === "down"
-                ? "text-amber-400 bg-amber-500/12"
+                ? "text-amber-600 dark:text-amber-400 bg-amber-500/12"
                 : "text-foreground-muted/70 hover:text-foreground hover:bg-background-tertiary"
             )}
           >
