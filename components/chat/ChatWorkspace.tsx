@@ -45,6 +45,7 @@ export function ChatWorkspace() {
 
   const {
     isGenerating,
+    generatingConversationId,
     storageWarning,
     providerStatus,
     includeExternalSearch,
@@ -163,6 +164,7 @@ export function ChatWorkspace() {
           conversationId={activeConversation?.id}
           messages={messages}
           isGenerating={isGenerating}
+          generatingConversationId={generatingConversationId}
           userName={user?.fullName}
           selectedClinic={selectedClinic}
           onSelectPrompt={(text) => void sendMessage(text)}

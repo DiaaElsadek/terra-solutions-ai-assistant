@@ -8,10 +8,25 @@ import { MessageBubble } from "./MessageBubble";
 import { TypingIndicator } from "./TypingIndicator";
 import { SuggestedPrompts } from "./SuggestedPrompts";
 
+/** Breathing room above the last response, matching the wrapper's `scroll-mt-4`. */
+const LAST_RESPONSE_OFFSET = 16;
+
+/** Respect the OS reduced-motion preference while keeping scroll transitions smooth by default. */
+function getScrollBehavior(): ScrollBehavior {
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return "auto";
+  }
+  return "smooth";
+}
+
 interface ChatMessagesProps {
   conversationId?: string;
   messages: Message[];
   isGenerating: boolean;
+  generatingConversationId?: string | null;
   userName?: string;
   selectedClinic?: ClinicPublicInfo;
   onSelectPrompt: (prompt: string) => void;
@@ -20,21 +35,26 @@ interface ChatMessagesProps {
 
 /**
  * Scrollable conversation area with viewport-safe centering (`my-auto`),
- * scrolling to the top of the last assistant response when opening a conversation,
- * and smooth scroll-to-bottom updates during active generation.
+ * smoothly scrolling to the top of the last assistant response when opening a
+ * conversation, and smooth scroll-to-bottom updates during active generation.
  */
 export function ChatMessages({
   conversationId,
   messages,
   isGenerating,
+  generatingConversationId,
   userName,
   selectedClinic,
   onSelectPrompt,
   onRetry,
 }: ChatMessagesProps) {
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const lastAssistantRef = useRef<HTMLDivElement>(null);
+  const scrollAnimationFrameRef = useRef<number | null>(null);
   const prevConvIdRef = useRef<string | undefined>(undefined);
+  const prevMessageCountRef = useRef(0);
+  const prevGeneratingConvIdRef = useRef<string | null>(null);
+  const wasGeneratingRef = useRef(false);
 
   let lastAssistantIdx = -1;
   for (let i = messages.length - 1; i >= 0; i--) {
@@ -46,22 +66,101 @@ export function ChatMessages({
 
   useEffect(() => {
     const isConversationSwitch = prevConvIdRef.current !== conversationId;
+    const previousMessageCount = prevMessageCountRef.current;
+    const previousGeneratingConvId = prevGeneratingConvIdRef.current;
+    const wasGenerating = wasGeneratingRef.current;
+
     prevConvIdRef.current = conversationId;
+    prevMessageCountRef.current = messages.length;
+    prevGeneratingConvIdRef.current = generatingConversationId ?? null;
+    wasGeneratingRef.current = isGenerating;
+
+    const container = scrollRef.current;
+    if (!container) return;
+
+    const scrollBehavior = getScrollBehavior();
 
     if (isConversationSwitch) {
-      if (lastAssistantRef.current) {
-        lastAssistantRef.current.scrollIntoView({
-          behavior: "auto",
-          block: "start",
-        });
-      } else {
-        bottomRef.current?.scrollIntoView({ behavior: "auto" });
+      const target = lastAssistantRef.current;
+      let targetScrollTop = container.scrollHeight;
+
+      if (target) {
+        const containerTop = container.getBoundingClientRect().top;
+        const targetTop =
+          target.getBoundingClientRect().top - containerTop + container.scrollTop;
+        targetScrollTop = Math.max(0, targetTop - LAST_RESPONSE_OFFSET);
       }
+
+      // Start the smooth animation after the newly opened conversation has
+      // been painted. A double frame guarantees a paint has happened first;
+      // initiating it in the same frame makes browsers jump instantly.
+      if (scrollAnimationFrameRef.current !== null) {
+        cancelAnimationFrame(scrollAnimationFrameRef.current);
+      }
+      console.log(
+        "[ChatScroll] schedule " +
+          JSON.stringify({
+            targetScrollTop,
+            current: container.scrollTop,
+            scrollHeight: container.scrollHeight,
+            behavior: scrollBehavior,
+          })
+      );
+      scrollAnimationFrameRef.current = requestAnimationFrame(() => {
+        scrollAnimationFrameRef.current = requestAnimationFrame(() => {
+          scrollAnimationFrameRef.current = null;
+          if (!container.isConnected) return;
+          console.log(
+            "[ChatScroll] fire " +
+              JSON.stringify({
+                current: container.scrollTop,
+                targetScrollTop,
+                scrollHeight: container.scrollHeight,
+                behavior: scrollBehavior,
+              })
+          );
+          container.scrollTo({
+            top: targetScrollTop,
+            behavior: scrollBehavior,
+          });
+          console.log("[ChatScroll] after " + container.scrollTop);
+        });
+      });
       return;
     }
 
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [conversationId, messages.length, isGenerating]);
+    const hasNewMessages = messages.length > previousMessageCount;
+    const generationJustStarted = isGenerating && !wasGenerating;
+    const generationJustFinished = wasGenerating && !isGenerating;
+    const generationOwner = generationJustFinished
+      ? previousGeneratingConvId
+      : generatingConversationId ?? null;
+    const generationBelongsToThisConversation =
+      generationOwner !== null && generationOwner === conversationId;
+
+    // Follow the live turn only when it belongs to the visible conversation.
+    // A response finishing in a background conversation must not yank an
+    // already-opened conversation away from its last-response anchor.
+    if (
+      hasNewMessages ||
+      (generationJustStarted && generationBelongsToThisConversation) ||
+      (generationJustFinished && generationBelongsToThisConversation)
+    ) {
+      if (scrollAnimationFrameRef.current !== null) {
+        cancelAnimationFrame(scrollAnimationFrameRef.current);
+        scrollAnimationFrameRef.current = null;
+      }
+      container.scrollTo({
+        top: container.scrollHeight,
+        behavior: scrollBehavior,
+      });
+    }
+  }, [
+    conversationId,
+    messages.length,
+    isGenerating,
+    generatingConversationId,
+  ]);
 
   if (messages.length === 0 && !isGenerating) {
     return (
@@ -99,6 +198,8 @@ export function ChatMessages({
 
   return (
     <div
+      ref={scrollRef}
+      style={{ overflowAnchor: "none" }}
       className="flex-1 overflow-y-auto px-3 py-5 sm:px-6 sm:py-6 space-y-6"
       role="log"
       aria-live="polite"
@@ -120,7 +221,6 @@ export function ChatMessages({
           </div>
         ))}
         {isGenerating && <TypingIndicator />}
-        <div ref={bottomRef} />
       </div>
     </div>
   );

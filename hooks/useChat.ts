@@ -64,6 +64,9 @@ export function useChat({
   selectedClinicId = DEFAULT_CLINIC_ID,
 }: UseChatOptions) {
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generatingConversationId, setGeneratingConversationId] = useState<
+    string | null
+  >(null);
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
   const [includeExternalSearch, setIncludeExternalSearch] = useState(false);
   const [providerStatus, setProviderStatus] =
@@ -116,6 +119,7 @@ export function useChat({
       const controller = new AbortController();
       abortRef.current = controller;
       setIsGenerating(true);
+      setGeneratingConversationId(convId);
 
       const requestClinicId = activeClinicIdRef.current;
       const assistantId = uuidv4();
@@ -301,6 +305,7 @@ export function useChat({
       } finally {
         abortRef.current = null;
         setIsGenerating(false);
+        setGeneratingConversationId(null);
       }
     },
     [
@@ -415,6 +420,7 @@ export function useChat({
 
   return {
     isGenerating,
+    generatingConversationId,
     storageWarning,
     providerStatus,
     includeExternalSearch,
