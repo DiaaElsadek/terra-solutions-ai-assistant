@@ -725,6 +725,7 @@ export interface NormalizedClinicQuery {
   normalized: string;
   queryLanguage: QueryLanguage;
   answerLanguage: ClinicAnswerLanguage;
+  asksPrice: boolean;
   tokens: string[];
   expandedTokens: string[];
   /** Per-token expansion terms so unrelated tokens never borrow synonyms from sibling tokens. */
@@ -739,6 +740,10 @@ export interface NormalizedClinicQuery {
 export function analyzeClinicQuery(rawQuery: string): NormalizedClinicQuery {
   const normalized = normalizeClinicText(rawQuery);
   const { queryLanguage, answerLanguage } = determineClinicAnswerLanguage(rawQuery);
+  const asksPrice =
+    /(?:\bprice\b|\bprices\b|\bpricing\b|\bcost\b|\bhow much\b|\baed\b|\bbkam\b|\bbekam\b|سعر|اسعار|بكام|بكم|كام|تكلفه)/i.test(
+      normalized
+    );
 
   const rawParts = normalized
     .replace(/[^\p{L}\p{N}+\s.-]/gu, " ")
@@ -878,6 +883,7 @@ export function analyzeClinicQuery(rawQuery: string): NormalizedClinicQuery {
     normalized,
     queryLanguage,
     answerLanguage,
+    asksPrice,
     tokens: uniqueTokens,
     expandedTokens: Array.from(expandedSet),
     tokenExpansions,

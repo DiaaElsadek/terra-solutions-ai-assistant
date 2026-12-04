@@ -270,13 +270,26 @@ describe("Semantic Understanding, Language Variations & Exact Answer Integrity",
   });
 
   it("caps ambiguous matches at 2 candidates and abstains cleanly on out-of-domain queries", async () => {
-    const ambig = await searchClinicKnowledgeBase("well_touch", "فيلر جوفيدرم", {
-      useAI: false,
-    });
-    assert.ok(ambig.results.length >= 1 && ambig.results.length <= 2);
-    if (ambig.results.length === 2) {
-      assert.equal(ambig.status, "ambiguous");
-    }
+    const ambigLaser = await searchClinicKnowledgeBase(
+      "well_touch",
+      "هل ينفع الليزر بعد البوتوكس؟",
+      { useAI: false }
+    );
+    assert.equal(ambigLaser.status, "ambiguous");
+    assert.equal(ambigLaser.results.length, 2);
+    assert.deepEqual(
+      ambigLaser.results.map((r) => r.id).sort(),
+      ["WT-006", "WT-030"]
+    );
+
+    const ambigFacialPrice = await searchClinicKnowledgeBase(
+      "well_touch",
+      "سعر الفيشل كام؟",
+      { useAI: false }
+    );
+    assert.equal(ambigFacialPrice.status, "ambiguous");
+    assert.equal(ambigFacialPrice.results.length, 2);
+    assert.ok(ambigFacialPrice.results.every((r) => r.pricing !== null));
 
     const noMatchAr = await searchClinicKnowledgeBase(
       "well_touch",

@@ -301,7 +301,11 @@ function scoreEntriesDeterministically(
       reasons.push("Exact treatment + body area/context alignment");
     }
 
-    // Intent alignment (alternatives, device specs/model, schedules/waiting period)
+    // Intent alignment (pricing, alternatives, device specs/model, schedules/waiting period)
+    if (plan.asksPrice && item.entry.pricing !== null) {
+      score += 4.5;
+      reasons.push("Contains verified pricing");
+    }
     for (const ic of intentConcepts) {
       if (ic === "intent_alternatives" && item.entry.alternatives.length > 0) {
         score += 4;
