@@ -18,6 +18,8 @@
     "tests/**/*.ts",
     "tests/**/*.tsx",
     "components/chat/AIResponseRenderer.tsx",
+    "components/clinic/**/*.tsx",
+    "components/search/**/*.tsx",
     "components/ui/RichText.tsx"
   ],
   "exclude": [

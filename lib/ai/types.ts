@@ -3,6 +3,7 @@
  */
 
 import type { Message, MessageSource } from "@/types";
+import type { ClinicPublicInfo, ClinicSearchResultItem } from "@/types/clinic-search";
 import type { RetrievalConfidence } from "@/types/knowledge";
 import type { RetrievalOutput } from "@/lib/knowledge/retriever";
 import type { ExternalSearchResult } from "@/lib/search/types";
@@ -16,12 +17,19 @@ export interface AIProviderConfig {
   maxContextChars: number;
 }
 
+export interface ClinicChatContext {
+  clinic: ClinicPublicInfo;
+  faqMatches?: ClinicSearchResultItem[];
+  unavailableFaqNotice?: string;
+}
+
 export interface AIRequest {
   userMessage: string;
   conversationHistory: Message[];
   systemPrompt: string;
   contextPackage: string;
   retrieval: RetrievalOutput;
+  clinicContext?: ClinicChatContext;
   externalResults?: ExternalSearchResult[];
   externalSearchNote?: string;
   signal?: AbortSignal;

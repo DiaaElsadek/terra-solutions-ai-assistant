@@ -10,11 +10,12 @@ import {
 } from "lucide-react";
 import { TerraMark } from "@/components/branding/TerraMark";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { BRAND } from "@/constants/brand";
+import type { ClinicPublicInfo } from "@/types/clinic-search";
 
 interface ChatHeaderProps {
   title: string;
+  selectedClinic?: ClinicPublicInfo;
   hasMessages: boolean;
   sidebarCollapsed: boolean;
   onOpenMobileSidebar: () => void;
@@ -26,10 +27,11 @@ interface ChatHeaderProps {
 
 /**
  * Streamlined workspace header presenting Terra Assistant identity,
- * quick conversation reset/creation controls, and direct Knowledge Catalog access.
+ * active clinic context, quick conversation reset/creation controls, and direct Knowledge Catalog access.
  */
 export function ChatHeader({
   title,
+  selectedClinic,
   hasMessages,
   sidebarCollapsed,
   onOpenMobileSidebar,
@@ -77,6 +79,27 @@ export function ChatHeader({
       </div>
 
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {selectedClinic && (
+          <span
+            title={
+              selectedClinic.enabled
+                ? `${selectedClinic.name} FAQ Knowledge Base is active alongside Terra catalog`
+                : `${selectedClinic.name} FAQ Knowledge Base is pending — using general Terra catalog only`
+            }
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background-secondary/85 px-2.5 py-1 text-[11px] font-medium text-foreground-muted"
+          >
+            <span
+              aria-hidden="true"
+              className={
+                selectedClinic.enabled
+                  ? "h-1.5 w-1.5 rounded-full bg-emerald-500"
+                  : "h-1.5 w-1.5 rounded-full bg-amber-500"
+              }
+            />
+            <span className="max-w-[160px] truncate">{selectedClinic.name}</span>
+          </span>
+        )}
+
         <span
           title="Answers are grounded strictly in verified Terra Solutions company records."
           className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background-secondary/85 px-2.5 py-1 text-[11px] font-medium text-foreground-muted"
@@ -121,8 +144,6 @@ export function ChatHeader({
             <span className="hidden sm:inline">Clear</span>
           </Button>
         )}
-
-        <ThemeToggle size="sm" />
       </div>
     </header>
   );

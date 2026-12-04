@@ -1,0 +1,1973 @@
+{
+  "metadata": {
+    "clinic_name": "Well Touch Clinic",
+    "document_purpose": "AI Customer Support & Inquiry Resolution Knowledge Base (structured from repetitive customer inquiries log)",
+    "source_file": "Proposal to Reduce Repetitive Inquiries – Well Touch Clinic.xlsx",
+    "currency": "AED",
+    "total_entries": 59,
+    "date_range": {
+      "from": "2026-08-17",
+      "to": "2026-10-31"
+    },
+    "ai_agent_instructions": [
+      "Always check 'requires_price_confirmation' before quoting a final fixed price; if true, explicitly advise confirming the exact price with the clinic.",
+      "Always check 'requires_consultation' before confirming eligibility; if true, inform the patient that a specialist or doctor consultation is mandatory prior to the procedure.",
+      "When a requested product or device is unavailable ('availability_status': 'unavailable'), proactively offer the listed 'alternatives' if present.",
+      "Match the user's language (Arabic or English) in responses while preserving accurate medical/brand terminology."
+    ]
+  },
+  "knowledge_base": [
+    {
+      "id": "WT-001",
+      "category": "Microneedling & Skin Rejuvenation",
+      "treatment_or_topic": "Dermapen for Hands",
+      "original_inquiry": "هل متاح ديرمابن لليد؟",
+      "normalized_intent_en": "Is Dermapen available for hands and what is the price?",
+      "normalized_intent_ar": "هل جلسة الديرمابن لليدين متاحة وما تكلفتها؟",
+      "answer_ar": "متاح، ويبدأ السعر من 799 درهم إماراتي ويُحدد السعر النهائي حسب حالة اليد والمواد التي سيتم إضافتها.",
+      "answer_en": "Available. Pricing starts at 799 AED depending on the condition of the hands and any additional serums/substances used.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 799,
+        "currency": "AED",
+        "type": "starting_from",
+        "unit": "per_session",
+        "notes": "Varies based on hand condition and added serums"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "dermapen",
+        "hands",
+        "microneedling",
+        "ديرمابن",
+        "اليد"
+      ],
+      "ticket_references": [],
+      "last_updated": "2026-08-17",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-002",
+      "category": "Laser & Pigmentation",
+      "treatment_or_topic": "Carbon Laser Lip Brightening for Smokers",
+      "original_inquiry": "هل توريد الشفايف بالكربون ليزر ينفع مع شخص مدخن؟",
+      "normalized_intent_en": "Is carbon laser lip lightening effective and suitable for smokers?",
+      "normalized_intent_ar": "هل يناسب توريد الشفايف بالليزر الكربوني الأشخاص المدخنين؟",
+      "answer_ar": "نعم ينفع ويعطي نتائج ممتازة، وتكون النتيجة أفضل عند دمجه (ميكس) مع جلسة الديرمابن.",
+      "answer_en": "Yes, it is suitable and gives excellent results, especially when combined with Dermapen.",
+      "availability_status": "available",
+      "alternatives": [
+        "Carbon Laser + Dermapen combination"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "carbon_laser",
+        "lip_brightening",
+        "smoker",
+        "dermapen",
+        "توريد_الشفايف",
+        "كربون_ليزر",
+        "مدخن"
+      ],
+      "ticket_references": [
+        "190352956"
+      ],
+      "last_updated": "2026-08-17",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-003",
+      "category": "Facials & Body Care",
+      "treatment_or_topic": "Buttocks Hydrafacial / Peeling",
+      "original_inquiry": "هل متاح هايدرافيشل للمؤخرة وهل بيكون فيشل مع تقشير",
+      "normalized_intent_en": "Is Hydrafacial available for the buttocks, and does it include peeling?",
+      "normalized_intent_ar": "هل يتوفر هايدرافيشل لمنطقة المؤخرة وهل يشمل التقشير؟",
+      "answer_ar": "متاح بسعر 1000 درهم مع الأخصائية، ويتم تحديد الإجراء المناسب (ديرمابن أو تقشير وفيشل) حسب حالة الجلد.",
+      "answer_en": "Available for 1000 AED with the specialist. Whether Dermapen or peeling + facial is performed is determined based on skin condition.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 1000,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_session",
+        "notes": "Confirm price with clinic"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": true,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "hydrafacial",
+        "buttocks",
+        "peeling",
+        "dermapen",
+        "هايدرافيشل",
+        "المؤخرة",
+        "تقشير"
+      ],
+      "ticket_references": [
+        "190353268"
+      ],
+      "last_updated": "2026-08-17",
+      "internal_notes": "برجاء تأكيد السعر مع العيادة"
+    },
+    {
+      "id": "WT-004",
+      "category": "Injectables & Fillers",
+      "treatment_or_topic": "Facial Contouring Filler Upgrade (Juvederm vs Korean Y-Bello)",
+      "original_inquiry": "البيشنت حابة تعمل كونتور الوجه بس تستخدم فيلر جوفيدرم بدل من الواي بيللو الكوري  .... هينفع؟",
+      "normalized_intent_en": "Can a patient upgrade facial contouring filler from Korean Y-Bello to Juvederm?",
+      "normalized_intent_ar": "هل يمكن استبدال الفيلر الكوري (واي بيللو) بفيلر جوفيدرم في باقة كونتور الوجه؟",
+      "answer_ar": "نعم ممكن حسب الاستشارة الطبية، مع إضافة فرق سعر 800 درهم لكل 1 مل (الفرق بين الفيلر الكوري وجوفيدرم).",
+      "answer_en": "Possible depending on consultation, with an additional 800 AED per 1 ml price difference between Korean filler and Juvederm.",
+      "availability_status": "available_with_conditions",
+      "alternatives": [],
+      "pricing": {
+        "amount": 800,
+        "currency": "AED",
+        "type": "upgrade_difference",
+        "unit": "per_1ml",
+        "notes": "Additional cost on top of Korean filler offer; confirm price with clinic"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": true,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "filler",
+        "contour",
+        "juvederm",
+        "y_bello",
+        "korean_filler",
+        "فيلر",
+        "كونتور",
+        "جوفيدرم"
+      ],
+      "ticket_references": [
+        "190353379"
+      ],
+      "last_updated": "2026-08-17",
+      "internal_notes": "برجاء تأكيد السعر مع العيادة"
+    },
+    {
+      "id": "WT-005",
+      "category": "Clinic Policies & Injectables",
+      "treatment_or_topic": "Injecting External / Patient-Provided Filler",
+      "original_inquiry": "بيشنت عندها الفيلر وعايزة الدكتور يحقنه لها فقط ... ينفع؟",
+      "normalized_intent_en": "Can a patient bring their own filler for the doctor to inject?",
+      "normalized_intent_ar": "هل تقبل العيادة حقن فيلر تحضره المريضة معها من الخارج؟",
+      "answer_ar": "غير متاح (العيادة لا تحقن مواد خارجية تحضرها المريضة).",
+      "answer_en": "Not available. The clinic does not inject externally sourced fillers provided by patients.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Clinic-provided fillers"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "External unverified medical products"
+        ],
+        "waiting_period": null
+      },
+      "tags": [
+        "policy",
+        "external_filler",
+        "injection",
+        "فيلر_خارجي",
+        "حقن"
+      ],
+      "ticket_references": [
+        "190353720"
+      ],
+      "last_updated": "2026-08-18",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-006",
+      "category": "Post-Procedure & Compatibility",
+      "treatment_or_topic": "Fractional Laser After Botox",
+      "original_inquiry": "عاملة بوتوكس من شهر هل فيه مشكلة لو عملت فراكشنال ليزر؟",
+      "normalized_intent_en": "Is it safe to do Fractional Laser 1 month after getting Botox?",
+      "normalized_intent_ar": "هل يوجد تعارض بين عمل الفراكشنال ليزر بعد مرور شهر على حقن البوتوكس؟",
+      "answer_ar": "لا يوجد أي مشكلة، يمكن عمل الفراكشنال ليزر بشكل طبيعي بعد مرور شهر من البوتوكس.",
+      "answer_en": "No problem at all; Fractional Laser can be safely done 1 month after Botox.",
+      "availability_status": "allowed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "1 month post-Botox (already satisfied)"
+      },
+      "tags": [
+        "botox",
+        "fractional_laser",
+        "compatibility",
+        "بوتوكس",
+        "فراكشنال_ليزر"
+      ],
+      "ticket_references": [
+        "190353678"
+      ],
+      "last_updated": "2026-08-18",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-007",
+      "category": "Clinic Devices & Equipment",
+      "treatment_or_topic": "RF Device Brand and Origin",
+      "original_inquiry": "اسم جهاز ال RF اللي عندنا في العيادة ايه؟",
+      "normalized_intent_en": "What is the name and origin of the RF device used in the clinic?",
+      "normalized_intent_ar": "ما اسم ومنشأ جهاز الراديو فريكونسي (RF) المتوفر في العيادة؟",
+      "answer_ar": "جهاز كومبومات (Compomat) - منشأ كوري بتكنولوجيا ألمانية.",
+      "answer_en": "Compomat – Korean origin with German technology.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "rf",
+        "device",
+        "compomat",
+        "كومبومات",
+        "أجهزة_العيادة"
+      ],
+      "ticket_references": [
+        "190354716"
+      ],
+      "last_updated": "2026-08-19",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-008",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "Neauvia (Anyoval) Injection Availability & Alternatives",
+      "original_inquiry": "هل متوفر إبرة أنيوفال؟ وايه بديلها؟",
+      "normalized_intent_en": "Is Neauvia / Anyoval injection available, and what are its alternatives?",
+      "normalized_intent_ar": "هل تتوفر إبرة أنيوفال (Neauvia) وما بدائلها؟",
+      "answer_ar": "غير متوفرة، والبدائل المتاحة هي: بروفايلو (Profhilo)، و RRS، أو جالبرو (Jalupro).",
+      "answer_en": "Not available. Available alternatives are Profhilo, RRS, or Jalupro.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Profhilo",
+        "RRS",
+        "Jalupro"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "skin_booster",
+        "neauvia",
+        "anyoval",
+        "profhilo",
+        "rrs",
+        "jalupro",
+        "أنيوفال",
+        "بروفايلو",
+        "جالبرو"
+      ],
+      "ticket_references": [
+        "190355322",
+        "190356268"
+      ],
+      "last_updated": "2026-08-20",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-009",
+      "category": "Facials & Body Care",
+      "treatment_or_topic": "Organic Facial Availability",
+      "original_inquiry": "هل متاح Organic facial؟",
+      "normalized_intent_en": "Is Organic Facial available at the clinic?",
+      "normalized_intent_ar": "هل تتوفر جلسة أورجانيك فيشل (Organic Facial)؟",
+      "answer_ar": "نعم، متاح في العيادة.",
+      "answer_en": "Yes, Organic Facial is available.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "organic_facial",
+        "facial",
+        "أورجانيك_فيشل",
+        "فيشل"
+      ],
+      "ticket_references": [
+        "190357016"
+      ],
+      "last_updated": null,
+      "internal_notes": null
+    },
+    {
+      "id": "WT-010",
+      "category": "Clinic Devices & Equipment",
+      "treatment_or_topic": "Aerolase Device Availability",
+      "original_inquiry": "هل متاح جهاز الارولاز؟",
+      "normalized_intent_en": "Is the Aerolase laser device available?",
+      "normalized_intent_ar": "هل يتوفر جهاز إيرولاز (Aerolase) في العيادة؟",
+      "answer_ar": "غير متاح، ولكن تتوفر أجهزة بديلة تؤدي نفس الغرض.",
+      "answer_en": "Not available, though alternative devices are available at the clinic.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Other clinic laser devices (determined upon consultation)"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "aerolase",
+        "device",
+        "laser",
+        "ارولاز",
+        "أجهزة"
+      ],
+      "ticket_references": [
+        "190357232"
+      ],
+      "last_updated": null,
+      "internal_notes": null
+    },
+    {
+      "id": "WT-011",
+      "category": "Laser & Vascular Treatments",
+      "treatment_or_topic": "Tattoo Removal Laser vs Vascular Laser for Spider Veins",
+      "original_inquiry": "هل إزالة التاتو بتساعد في ال spider vains",
+      "normalized_intent_en": "Does Tattoo Removal laser help treat spider veins?",
+      "normalized_intent_ar": "هل جهاز إزالة التاتو يعالج الشعيرات الدموية (Spider Veins)؟",
+      "answer_ar": "لا، جهاز إزالة التاتو مخصص لإزالة الوشم والتصبغات وليس العلاج الأساسي للشعيرات الدموية (Spider Veins). الشعيرات الدموية تحتاج تقييم طبي أولاً وقد تُعالج حسب مكانها وحجمها باستخدام ليزر الأوعية الدموية (Vascular Laser).",
+      "answer_en": "No. Tattoo Removal devices are designed for ink and pigmentation, not spider veins. Spider veins require medical evaluation first and are typically treated using a Vascular Laser depending on size and location.",
+      "availability_status": "not_applicable",
+      "alternatives": [
+        "Vascular Laser (after medical evaluation)"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "tattoo_removal",
+        "spider_veins",
+        "vascular_laser",
+        "إزالة_التاتو",
+        "شعيرات_دموية"
+      ],
+      "ticket_references": [
+        "190358677"
+      ],
+      "last_updated": "2026-08-25",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-012",
+      "category": "Contraindications & Medications",
+      "treatment_or_topic": "Chemical/Skin Peeling While Taking Roaccutane (Isotretinoin)",
+      "original_inquiry": "هل ينفع تسوي تقشير وهي بتاخد ريكوتان؟",
+      "normalized_intent_en": "Can a patient undergo skin peeling while taking Roaccutane?",
+      "normalized_intent_ar": "هل يجوز عمل جلسة تقشير أثناء تناول دواء الروكتان (ريكوتان)؟",
+      "answer_ar": "لا، يجب إيقاف الريكوتان أولاً، وتُحدد مدة الإيقاف اللازمة قبل الجلسة بواسطة أخصائية البشرة حسب الاستشارة.",
+      "answer_en": "No. Roaccutane must be stopped first, and the required washout period is determined by the skin specialist during consultation.",
+      "availability_status": "contraindicated",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "Active Roaccutane / Isotretinoin use"
+        ],
+        "waiting_period": "To be determined by specialist after stopping Roaccutane"
+      },
+      "tags": [
+        "roaccutane",
+        "isotretinoin",
+        "peeling",
+        "contraindication",
+        "ريكوتان",
+        "روكتان",
+        "تقشير"
+      ],
+      "ticket_references": [
+        "190358676"
+      ],
+      "last_updated": "2026-08-25",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-013",
+      "category": "Injectables & Fillers",
+      "treatment_or_topic": "Stylage Filler Availability and Price",
+      "original_inquiry": "هل متاح فيلر Stylage وبكام ال 1 مللي؟",
+      "normalized_intent_en": "Is Stylage filler available and what is the price for 1 ml?",
+      "normalized_intent_ar": "هل يتوفر فيلر ستيلاج (Stylage) وكم سعر الـ 1 مل؟",
+      "answer_ar": "متاح بسعر 1499 درهم إماراتي للـ 1 مل.",
+      "answer_en": "Available at 1499 AED per 1 ml.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 1499,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_1ml",
+        "notes": "Confirm price with clinic"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": true,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "filler",
+        "stylage",
+        "price",
+        "فيلر",
+        "ستيلاج"
+      ],
+      "ticket_references": [
+        "190361298"
+      ],
+      "last_updated": "2026-08-26",
+      "internal_notes": "برجاء تأكيد السعر مع العيادة"
+    },
+    {
+      "id": "WT-014",
+      "category": "Facials & Body Care",
+      "treatment_or_topic": "Bikini Facial Availability and Price",
+      "original_inquiry": "هل متاح فيشل بيكيني؟",
+      "normalized_intent_en": "Is Bikini Facial available and how much does it cost?",
+      "normalized_intent_ar": "هل يتوفر فيشل لمنطقة البكيني وكم سعر الجلسة؟",
+      "answer_ar": "متاح، ويتراوح سعره بين 999 و 1000 درهم إماراتي للجلسة (يرجى تأكيد السعر الحالي مع العيادة).",
+      "answer_en": "Available at 999–1000 AED per session (please confirm exact current price with the clinic).",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 999,
+        "max_amount": 1000,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_session",
+        "notes": "Listed as 999 AED (Aug 2026) and 1000 AED (Sep 2026); confirm with clinic"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": true,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "bikini_facial",
+        "facial",
+        "intimate_care",
+        "فيشل_بيكيني",
+        "بيكيني"
+      ],
+      "ticket_references": [
+        "190361663",
+        "190382219"
+      ],
+      "last_updated": "2026-09-20",
+      "internal_notes": "برجاء تأكيد السعر مع العيادة (مكرر في صف 15 وصف 36 بسعر 999 و 1000 درهم)"
+    },
+    {
+      "id": "WT-015",
+      "category": "Clinic Devices & Equipment",
+      "treatment_or_topic": "Deka Laser Device Exact Model",
+      "original_inquiry": "ممكن توضيح لجهاز ديكا أي موديل؟",
+      "normalized_intent_en": "What exact model of the Deka laser device does the clinic have?",
+      "normalized_intent_ar": "ما هو موديل ومواصفات جهاز الليزر ديكا (Deka) الموجود في العيادة؟",
+      "answer_ar": "الموديل هو Deka Syncro 3.4، يعمل بتقنية Alexandrite، وليس Moveo، ومزود بقبضة تبريد هوائي (Distancer air cooling handpiece).",
+      "answer_en": "It is Deka Syncro 3.4, Alexandrite technology (not Moveo), equipped with a Distancer air cooling handpiece.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "deka",
+        "syncro_3_4",
+        "alexandrite",
+        "laser_hair_removal",
+        "ديكا",
+        "ليزر"
+      ],
+      "ticket_references": [
+        "190361831",
+        "190378643"
+      ],
+      "last_updated": "2026-09-15",
+      "internal_notes": "تم دمج صف 16 وصف 31 لتطابق الاستفسار"
+    },
+    {
+      "id": "WT-016",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "Jalupro Coverage Area (Face vs Neck)",
+      "original_inquiry": "هي إبرة الجالبرو للوجه والرقبة أم منطقة واحدة بس؟",
+      "normalized_intent_en": "Does one Jalupro injection cover both the face and neck, or just one area?",
+      "normalized_intent_ar": "هل تكفي إبرة الجالبرو للوجه والرقبة معاً أم لمنطقة واحدة فقط؟",
+      "answer_ar": "تكفي لمنطقة واحدة فقط: إما الوجه أو الرقبة.",
+      "answer_en": "It covers one area only — either the face or the neck.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "jalupro",
+        "skin_booster",
+        "face",
+        "neck",
+        "جالبرو",
+        "الوجه",
+        "الرقبة"
+      ],
+      "ticket_references": [],
+      "last_updated": "2026-08-27",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-017",
+      "category": "Injectables & Regulatory Compliance",
+      "treatment_or_topic": "Glutathione Local/Intradermal Injection",
+      "original_inquiry": "إبرة الجلوتاسيوم متاحة في العيادة تتحقن في المنطقة مش الوريد؟",
+      "normalized_intent_en": "Is local (non-IV) Glutathione injection available at the clinic?",
+      "normalized_intent_ar": "هل تتوفر إبرة الجلوتاثيون للحقن الموضعي وليس الوريدي؟",
+      "answer_ar": "ممنوعة من وزارة الصحة، ولكن يمكن للمريضة حجز استشارة لتحديد أفضل نوع إبرة تفتيح أو نضارة مرخصة تناسب حالتها.",
+      "answer_en": "Prohibited by the Ministry of Health. The patient can visit for a consultation to determine the best approved alternative suitable for her.",
+      "availability_status": "prohibited_by_health_authority",
+      "alternatives": [
+        "Approved brightening injections determined during consultation"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "Banned by Health Authority"
+        ],
+        "waiting_period": null
+      },
+      "tags": [
+        "glutathione",
+        "brightening",
+        "prohibited",
+        "جلوتاثيون",
+        "جلوتاسيوم",
+        "تفتيح"
+      ],
+      "ticket_references": [
+        "190363610"
+      ],
+      "last_updated": "2026-08-29",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-018",
+      "category": "Laser Hair Removal",
+      "treatment_or_topic": "Topical Anesthetic for Beard Laser",
+      "original_inquiry": "Do we put anesthetic for laser beard?",
+      "normalized_intent_en": "Do you apply numbing cream / anesthetic before beard laser hair removal?",
+      "normalized_intent_ar": "هل يتم وضع مخدر موضعي قبل جلسة ليزر تحديد اللحية؟",
+      "answer_ar": "نعم، يتم وضع مخدر موضعي قبل ليزر اللحية.",
+      "answer_en": "Yes, anesthetic is applied for laser beard sessions.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "anesthetic",
+        "numbing",
+        "beard_laser",
+        "men_laser",
+        "مخدر",
+        "ليزر_اللحية"
+      ],
+      "ticket_references": [
+        "190365753"
+      ],
+      "last_updated": "2026-08-31",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-019",
+      "category": "Pregnancy & Postpartum",
+      "treatment_or_topic": "Q-Switch Laser Postpartum / While Breastfeeding",
+      "original_inquiry": "متى تقدر تعمل ال Q-switch بعد الولادة؟",
+      "normalized_intent_en": "When can a woman do Q-Switch laser after giving birth?",
+      "normalized_intent_ar": "متى يمكن عمل جلسة Q-Switch ليزر بعد الولادة وأثناء الرضاعة؟",
+      "answer_ar": "إذا كانت في فترة الرضاعة فلا يوجد مانع طبي من الجلسة، ولكن يجب استشارة الطبيب أولاً قبل البدء.",
+      "answer_en": "There is no contraindication during breastfeeding, but a doctor's consultation is required first.",
+      "availability_status": "available_with_conditions",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "Requires doctor clearance postpartum"
+      },
+      "tags": [
+        "q_switch",
+        "postpartum",
+        "breastfeeding",
+        "بعد_الولادة",
+        "رضاعة",
+        "كيو_سويتش"
+      ],
+      "ticket_references": [
+        "190366126"
+      ],
+      "last_updated": "2026-08-31",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-020",
+      "category": "Injectables & Regenerative Treatments",
+      "treatment_or_topic": "PRF vs PRP for Under-Eye",
+      "original_inquiry": "هل متاح prf لتحت العين؟",
+      "normalized_intent_en": "Is PRF available for under-eye rejuvenation?",
+      "normalized_intent_ar": "هل تتوفر جلسة PRF لمنطقة تحت العين؟",
+      "answer_ar": "غير متاح PRF؛ المتاح في العيادة هو بلازما PRP فقط.",
+      "answer_en": "PRF is not available; only PRP is available.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "PRP (Platelet-Rich Plasma)"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "prf",
+        "prp",
+        "under_eye",
+        "بلازما",
+        "تحت_العين"
+      ],
+      "ticket_references": [
+        "190366907"
+      ],
+      "last_updated": "2026-09-01",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-021",
+      "category": "Contraindications & Medical Conditions",
+      "treatment_or_topic": "Endolift for Patients with Thyroid Disorders",
+      "original_inquiry": "بيشنت عايزة تعمل اندوليفت وهي عندها غدة درقية؟",
+      "normalized_intent_en": "Can a patient with a thyroid condition undergo Endolift?",
+      "normalized_intent_ar": "هل يمكن لمريضة تعاني من مشاكل في الغدة الدرقية عمل إجراء إندوليفت (Endolift)؟",
+      "answer_ar": "يجب الرجوع للطبيب واستشارته أولاً لتقييم حالة الغدة الدرقية (هل هي خاملة أم نشطة أم يوجد تضخم).",
+      "answer_en": "Must consult the doctor first; eligibility depends on the thyroid condition (hypothyroid, hyperthyroid, or enlarged/goiter).",
+      "availability_status": "requires_doctor_approval",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "Unassessed thyroid disorders (hypo/hyperthyroidism or enlargement)"
+        ],
+        "waiting_period": null
+      },
+      "tags": [
+        "endolift",
+        "thyroid",
+        "contraindication",
+        "اندوليفت",
+        "غدة_درقية"
+      ],
+      "ticket_references": [
+        "190368650"
+      ],
+      "last_updated": "2026-09-03",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-022",
+      "category": "Injectables & Fillers",
+      "treatment_or_topic": "Filler Dissolving Substance",
+      "original_inquiry": "ايه اسم المادة المستخدمة في تذويب الفيلر؟",
+      "normalized_intent_en": "What is the name of the substance used to dissolve filler?",
+      "normalized_intent_ar": "ما اسم المادة المستخدمة لإذابة الفيلر في العيادة؟",
+      "answer_ar": "هيالورونيداز (Hyaluronidase) بتركيز/حجم 1 مل.",
+      "answer_en": "Hyaluronidase – 1 ml.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "filler_dissolving",
+        "hyaluronidase",
+        "تذويب_الفيلر",
+        "هيالورونيداز"
+      ],
+      "ticket_references": [
+        "190369800"
+      ],
+      "last_updated": "2026-09-05",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-023",
+      "category": "Skin Treatments",
+      "treatment_or_topic": "Facial Milia Removal",
+      "original_inquiry": "هل متاح إزالة الميليا في الوجه؟",
+      "normalized_intent_en": "Is facial milia removal available at the clinic?",
+      "normalized_intent_ar": "هل تتوفر خدمة إزالة حبوب الميليا (Milia) من الوجه؟",
+      "answer_ar": "نعم متاح، ولكن لابد من حجز استشارة أولاً مع الأخصائية لتقييم الحالة.",
+      "answer_en": "Yes, available, but an initial consultation with the specialist is mandatory.",
+      "availability_status": "available_with_conditions",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "milia",
+        "milia_removal",
+        "facial",
+        "ميليا",
+        "إزالة_الميليا"
+      ],
+      "ticket_references": [
+        "190369887"
+      ],
+      "last_updated": "2026-09-05",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-024",
+      "category": "Injectables & Fillers",
+      "treatment_or_topic": "Lower Leg Filler (Calves/Ankles, Not Thighs)",
+      "original_inquiry": "هل متاح فيلر للرجل من الأسفل مش الفخذين؟",
+      "normalized_intent_en": "Is filler available for the lower legs (below the thighs)?",
+      "normalized_intent_ar": "هل يتوفر حقن الفيلر للساق من الأسفل (وليس الفخذين)؟",
+      "answer_ar": "نعم متاح (يُعامل مثل فيلر اليدين)، ولكن يلزم عمل استشارة طبية أولاً.",
+      "answer_en": "Yes, available (similar protocol to hand filler), but a consultation is required first.",
+      "availability_status": "available_with_conditions",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "body_filler",
+        "lower_leg_filler",
+        "hand_filler",
+        "فيلر_الساق",
+        "فيلر_الجسم"
+      ],
+      "ticket_references": [
+        "190371062"
+      ],
+      "last_updated": "2026-09-06",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-025",
+      "category": "Injectables & Biostimulators",
+      "treatment_or_topic": "Ellansé (Alencia) Injection Availability",
+      "original_inquiry": "إبرة الينسيا متاحة في العيادة؟",
+      "normalized_intent_en": "Is Ellansé biostimulator injection available at the clinic?",
+      "normalized_intent_ar": "هل تتوفر إبرة إيلانسيه (Ellansé / الينسيا) في العيادة؟",
+      "answer_ar": "غير متاحة، ولكن يتوفر بدائل شبيهة لها في العيادة.",
+      "answer_en": "Not available, though similar biostimulator alternatives are available.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Similar collagen biostimulators available at clinic"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "ellanse",
+        "biostimulator",
+        "الينسيا",
+        "ايلانسيه"
+      ],
+      "ticket_references": [
+        "190372306"
+      ],
+      "last_updated": "2026-09-08",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-026",
+      "category": "Contraindications & Medications",
+      "treatment_or_topic": "Cheek Filler Dissolving While Taking Roaccutane",
+      "original_inquiry": "ينفع تأخذ إبرة تذويب الفيلر للخدين وهي بتاخد ريكوتان؟",
+      "normalized_intent_en": "Can a patient get cheek filler dissolved while taking Roaccutane?",
+      "normalized_intent_ar": "هل يمكن أخذ إبرة تذويب الفيلر للخدين أثناء تناول دواء الريكوتان؟",
+      "answer_ar": "نعم، ينفع ولا يوجد تعارض.",
+      "answer_en": "Yes, it is safe and allowed while taking Roaccutane.",
+      "availability_status": "allowed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "roaccutane",
+        "filler_dissolving",
+        "hyaluronidase",
+        "ريكوتان",
+        "تذويب_الفيلر"
+      ],
+      "ticket_references": [
+        "190372333"
+      ],
+      "last_updated": "2026-09-08",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-027",
+      "category": "Contraindications & Medications",
+      "treatment_or_topic": "Hydrafacial While Taking Roaccutane",
+      "original_inquiry": "هل جلسة الهايدرافيشل تنفع مع شخص بياخد ريكوتان؟",
+      "normalized_intent_en": "Can a person taking Roaccutane get a Hydrafacial?",
+      "normalized_intent_ar": "هل تناسب جلسة الهايدرافيشل الشخص الذي يتناول دواء الريكوتان؟",
+      "answer_ar": "متاح عمل (ميديكال فيشل / Medical Facial) مخصص لحالته، ولكن يلزم استشارة طبية أولاً.",
+      "answer_en": "A customized Medical Facial is available, but a consultation is required first.",
+      "availability_status": "available_with_conditions",
+      "alternatives": [
+        "Medical Facial (customized for Roaccutane patients)"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "Aggressive exfoliation steps during standard Hydrafacial"
+        ],
+        "waiting_period": null
+      },
+      "tags": [
+        "roaccutane",
+        "hydrafacial",
+        "medical_facial",
+        "ريكوتان",
+        "هايدرافيشل",
+        "ميديكال_فيشل"
+      ],
+      "ticket_references": [
+        "190373160"
+      ],
+      "last_updated": "2026-09-09",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-028",
+      "category": "Clinic Devices & Equipment",
+      "treatment_or_topic": "Alternative to Candela Gentle Pro U",
+      "original_inquiry": "أي جهاز بالعيادة هيكون بديل Candella Gentle Pro U ؟",
+      "normalized_intent_en": "Which device at the clinic serves as the alternative to Candela Gentle Pro U?",
+      "normalized_intent_ar": "ما الجهاز البديل المتوفر في العيادة لجهاز Candela Gentle Pro U؟",
+      "answer_ar": "جهاز كانديلا بلس (Candela Plus).",
+      "answer_en": "Candela Plus.",
+      "availability_status": "available",
+      "alternatives": [
+        "Candela Plus"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "candela",
+        "gentle_pro_u",
+        "candela_plus",
+        "laser",
+        "كانديلا"
+      ],
+      "ticket_references": [
+        "190375323"
+      ],
+      "last_updated": "2026-09-12",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-029",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "Juvelook Skin Booster Availability & Alternative",
+      "original_inquiry": "هل متاح Juvelook skin booster؟",
+      "normalized_intent_en": "Is Juvelook skin booster available at the clinic?",
+      "normalized_intent_ar": "هل تتوفر إبرة النضارة جوفيلوك (Juvelook)؟",
+      "answer_ar": "غير متاح، والبديل المتوفر هو إبرة البروفايلو (Profhilo).",
+      "answer_en": "Not available. Profhilo is available as an alternative.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Profhilo"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "juvelook",
+        "skin_booster",
+        "profhilo",
+        "جوفيلوك",
+        "بروفايلو"
+      ],
+      "ticket_references": [
+        "190377432"
+      ],
+      "last_updated": "2026-09-14",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-030",
+      "category": "Post-Procedure & Compatibility",
+      "treatment_or_topic": "Facial Laser Timing After Facial Botox",
+      "original_inquiry": "البيشنت عاملة بوتوكس للوجه تقدر تعمل ليزر للوجه امتى؟",
+      "normalized_intent_en": "When can a patient do facial laser after getting facial Botox?",
+      "normalized_intent_ar": "متى يمكن عمل ليزر للوجه بعد حقن بوتوكس الوجه؟",
+      "answer_ar": "يمكن عمل ليزر الوجه بشكل طبيعي بعد جلسة الرتوش (Retouch) بـ 3 إلى 4 أيام.",
+      "answer_en": "Facial laser can be done safely 3 to 4 days after the Botox retouch session.",
+      "availability_status": "allowed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "3 to 4 days after Botox retouch session"
+      },
+      "tags": [
+        "botox",
+        "retouch",
+        "facial_laser",
+        "waiting_period",
+        "بوتوكس",
+        "ليزر_الوجه",
+        "رتوش"
+      ],
+      "ticket_references": [
+        "190378752"
+      ],
+      "last_updated": "2026-09-15",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-031",
+      "category": "Medical Exclusions",
+      "treatment_or_topic": "Hemangioma (Vascular Birthmark) Removal",
+      "original_inquiry": "هل فيه إمكانية لإزالة وحمة دموية؟",
+      "normalized_intent_en": "Is it possible to remove a hemangioma (vascular birthmark) at the clinic?",
+      "normalized_intent_ar": "هل تتوفر إمكانية لإزالة الوحمة الدموية في العيادة؟",
+      "answer_ar": "غير متوفر في العيادة؛ هذا الإجراء يتطلب مستشفى متخصص.",
+      "answer_en": "Not available at the clinic; this procedure requires a hospital.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Specialized Hospital"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "Requires hospital-level medical care"
+        ],
+        "waiting_period": null
+      },
+      "tags": [
+        "hemangioma",
+        "birthmark",
+        "hospital_referral",
+        "وحمة_دموية"
+      ],
+      "ticket_references": [
+        "190379245"
+      ],
+      "last_updated": "2026-09-16",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-032",
+      "category": "Treatment Schedules & Intervals",
+      "treatment_or_topic": "Interval Between Chemical Peeling Sessions",
+      "original_inquiry": "البيشنت عملت تقشير وعايزة تعرف موعد الجلسة القادمة",
+      "normalized_intent_en": "How long should a patient wait between skin peeling sessions?",
+      "normalized_intent_ar": "كم المدة الفاصلة بين جلسة التقشير والجلسة التي تليها؟",
+      "answer_ar": "تكون الجلسة القادمة بعد 3 إلى 4 أسابيع.",
+      "answer_en": "The next session should be scheduled 3 to 4 weeks later.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "3 to 4 weeks between sessions"
+      },
+      "tags": [
+        "peeling",
+        "schedule",
+        "interval",
+        "تقشير",
+        "موعد_الجلسة"
+      ],
+      "ticket_references": [
+        "190380132"
+      ],
+      "last_updated": "2026-09-17",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-033",
+      "category": "Medications & Emergency Injections",
+      "treatment_or_topic": "Allergy Injections (Dexamethasone / Chlorohistol)",
+      "original_inquiry": "عندكم إبرة الحساسية ديكسا أو إبرة شبيهة؟",
+      "normalized_intent_en": "Do you have Dexamethasone (Dexa) allergy injection or a similar injection?",
+      "normalized_intent_ar": "هل يتوفر في العيادة إبرة الحساسية ديكسا (Dexa) أو بديل لها؟",
+      "answer_ar": "نعم، متاح إبرة ديكسا (Dexa) ونوع آخر اسمه كلوروهيستول (Chlorohistol).",
+      "answer_en": "Yes, both Dexa (Dexamethasone) and Chlorohistol are available.",
+      "availability_status": "available",
+      "alternatives": [
+        "Chlorohistol"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "allergy",
+        "dexa",
+        "dexamethasone",
+        "chlorohistol",
+        "إبرة_حساسية",
+        "ديكسا"
+      ],
+      "ticket_references": [
+        "190381445"
+      ],
+      "last_updated": "2026-09-19",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-034",
+      "category": "Offers & Packages Scope",
+      "treatment_or_topic": "Back Facial Offer Scope (Buttocks Inclusion)",
+      "original_inquiry": "في عرض فيشل الظهر بيتضمن المؤخرة؟",
+      "normalized_intent_en": "Does the Back Facial offer include the buttocks?",
+      "normalized_intent_ar": "هل يشمل عرض فيشل الظهر منطقة المؤخرة؟",
+      "answer_ar": "لا، عرض فيشل الظهر لا يتضمن منطقة المؤخرة.",
+      "answer_en": "No, the Back Facial offer does not include the buttocks.",
+      "availability_status": "not_included",
+      "alternatives": [
+        "Separate Buttocks Hydrafacial/Peeling session"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "back_facial",
+        "offer",
+        "buttocks",
+        "فيشل_الظهر",
+        "عروض"
+      ],
+      "ticket_references": [
+        "190382951"
+      ],
+      "last_updated": "2026-09-21",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-035",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "599 AED Lip Booster Brand Name",
+      "original_inquiry": "ايه نوع واسم  ال lib pooster اللي ب 599 درهم؟",
+      "normalized_intent_en": "What is the brand name of the 599 AED lip booster?",
+      "normalized_intent_ar": "ما اسم ونوع إبرة توريد/ترطيب الشفايف (Lip Booster) التي بسعر 599 درهم؟",
+      "answer_ar": "نوعه أميسون هيال (Ameson Hyal).",
+      "answer_en": "Ameson Hyal.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 599,
+        "currency": "AED",
+        "type": "offer_price",
+        "unit": "per_session",
+        "notes": "Referenced in inquiry"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "lip_booster",
+        "ameson_hyal",
+        "599_aed",
+        "ليب_بوستر",
+        "أميسون_هيال"
+      ],
+      "ticket_references": [
+        "190384552"
+      ],
+      "last_updated": "2026-09-23",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-036",
+      "category": "Body & Wellness Services",
+      "treatment_or_topic": "Lymphatic Drainage Massage Availability",
+      "original_inquiry": "هل متاح مساج ليمفاوي وكم السعر؟",
+      "normalized_intent_en": "Is lymphatic drainage massage available at the clinic and what is the price?",
+      "normalized_intent_ar": "هل يتوفر مساج لمفاوي في العيادة وكم سعره؟",
+      "answer_ar": "غير متاح في العيادة.",
+      "answer_en": "Not available at the clinic.",
+      "availability_status": "unavailable",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "lymphatic_massage",
+        "massage",
+        "مساج_ليمفاوي"
+      ],
+      "ticket_references": [
+        "190389139"
+      ],
+      "last_updated": "2026-09-28",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-037",
+      "category": "IV & Light Therapy",
+      "treatment_or_topic": "Intravenous (IV) LED Therapy Benefits & Details",
+      "original_inquiry": "اي تفاصيل جلسة ال Led الوريدية ؟",
+      "normalized_intent_en": "What are the details and benefits of the Intravenous (IV) LED therapy session?",
+      "normalized_intent_ar": "ما تفاصيل وفوائد جلسة الـ LED الوريدية؟",
+      "answer_ar": "تساعد في علاج البكتيريا المسببة لحب الشباب، وتحفز إنتاج الكولاجين، وتجعل الجلد أكثر استعداداً لتقبل أي علاج آخر بسهولة وفعالية.",
+      "answer_en": "It treats acne-causing bacteria, stimulates collagen production, and enhances the skin's receptivity to other treatments.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "iv_led",
+        "acne",
+        "collagen",
+        "led_therapy",
+        "ليد_وريدي",
+        "حب_الشباب",
+        "كولاجين"
+      ],
+      "ticket_references": [
+        "190390351"
+      ],
+      "last_updated": "2026-09-29",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-038",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "HArmonyCa Skin Booster Availability & Alternatives",
+      "original_inquiry": "هل متاح Harmonica skin booster؟",
+      "normalized_intent_en": "Is HArmonyCa skin booster available at the clinic?",
+      "normalized_intent_ar": "هل تتوفر إبرة هارمونيكا (HArmonyCa) في العيادة؟",
+      "answer_ar": "غير متاح، والبدائل المتوفرة هي: بروفايلو (Profhilo) وجوفيدرم فولايت (Juvederm Volite).",
+      "answer_en": "Not available. Available alternatives are Profhilo and Juvederm Volite.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Profhilo",
+        "Juvederm Volite"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "harmonyca",
+        "skin_booster",
+        "profhilo",
+        "juvederm_volite",
+        "هارمونيكا",
+        "بروفايلو",
+        "فولايت"
+      ],
+      "ticket_references": [
+        "190390452"
+      ],
+      "last_updated": "2026-09-29",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-039",
+      "category": "Pregnancy & Postpartum",
+      "treatment_or_topic": "Soft Light Laser During Breastfeeding",
+      "original_inquiry": "هل ينفع السوفت لايت لواحدة بترضع؟",
+      "normalized_intent_en": "Is Soft Light laser hair bleaching safe for breastfeeding mothers?",
+      "normalized_intent_ar": "هل يناسب ليزر السوفت لايت (Soft Light) المرأة المرضعة؟",
+      "answer_ar": "نعم، ينفع ولا يوجد منه ضرر أثناء الرضاعة.",
+      "answer_en": "Yes, Soft Light laser is safe during breastfeeding.",
+      "availability_status": "allowed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "soft_light",
+        "breastfeeding",
+        "سوفت_لايت",
+        "رضاعة"
+      ],
+      "ticket_references": [
+        "190392727"
+      ],
+      "last_updated": "2026-10-02",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-040",
+      "category": "Contraindications & Topical Skincare",
+      "treatment_or_topic": "Using Acretin / Tretinoin 0.025% Before Dermapen",
+      "original_inquiry": "انا استخدم هاذي اكرتين سي Tretinoin 0.025% هل بيتعارض مع جلسة الديرمابن",
+      "normalized_intent_en": "Does using Tretinoin 0.025% (Acretin) conflict with a Dermapen session?",
+      "normalized_intent_ar": "هل يتعارض استخدام كريم أكرتين (Tretinoin 0.025%) مع جلسة الديرمابن؟",
+      "answer_ar": "نعم يتعارض لأنه سيزيد من تهيج والتهاب البشرة، لذا يُفضل إيقافه قبل الجلسة.",
+      "answer_en": "Yes, it will increase skin inflammation/irritation; it is recommended to stop using it prior to the Dermapen session.",
+      "availability_status": "contraindicated",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "Active Tretinoin 0.025% / Acretin application"
+        ],
+        "waiting_period": "Stop prior to session"
+      },
+      "tags": [
+        "tretinoin",
+        "acretin",
+        "dermapen",
+        "contraindication",
+        "أكرتين",
+        "تريتينوين",
+        "ديرمابن"
+      ],
+      "ticket_references": [
+        "190394071"
+      ],
+      "last_updated": "2026-10-03",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-041",
+      "category": "Facials & Body Care",
+      "treatment_or_topic": "Mommy Facial Price",
+      "original_inquiry": "البيشنت بتسأل عن سعر المامى فيشل ؟",
+      "normalized_intent_en": "What is the price of the Mommy Facial?",
+      "normalized_intent_ar": "كم سعر جلسة المامي فيشل (Mommy Facial)؟",
+      "answer_ar": "1200 درهم إماراتي (يرجى تأكيد السعر مع العيادة).",
+      "answer_en": "1200 AED (please confirm current price with the clinic).",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 1200,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_session",
+        "notes": "Confirm price with clinic"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": true,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "mommy_facial",
+        "facial",
+        "price",
+        "مامي_فيشل",
+        "سعر"
+      ],
+      "ticket_references": [
+        "190396412"
+      ],
+      "last_updated": null,
+      "internal_notes": "برجاء تأكيد السعر مع العيادة"
+    },
+    {
+      "id": "WT-042",
+      "category": "Pre-Procedure Preparation",
+      "treatment_or_topic": "Laser Hair Removal After Using Moroccan Loofah",
+      "original_inquiry": "البيشنت بتقول انها استخدمت الليفة المغربية امس بدون حمام مغربي فهل ينفع تسوي ليزر اليوم ؟",
+      "normalized_intent_en": "Can a patient do laser hair removal today if she used a Moroccan loofah yesterday (even without a full Moroccan bath)?",
+      "normalized_intent_ar": "هل يمكن عمل ليزر إزالة الشعر اليوم بعد استخدام الليفة المغربية بالأمس بدون حمام مغربي؟",
+      "answer_ar": "لا، لا ينفع عمل الليزر اليوم؛ يجب الانتظار لمدة أسبوع على الأقل بعد استخدام الليفة المغربية لتجنب تهيج أو تحسس الجلد.",
+      "answer_en": "No, she cannot do laser today; she must wait at least 1 week after using a Moroccan loofah.",
+      "availability_status": "delayed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [
+          "Recent physical exfoliation / Moroccan loofah"
+        ],
+        "waiting_period": "At least 1 week (7 days)"
+      },
+      "tags": [
+        "moroccan_loofah",
+        "exfoliation",
+        "laser_hair_removal",
+        "waiting_period",
+        "ليفة_مغربية",
+        "ليزر"
+      ],
+      "ticket_references": [
+        "190398765"
+      ],
+      "last_updated": "2026-10-08",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-043",
+      "category": "Injectables & Botox",
+      "treatment_or_topic": "Hyperhidrosis (Excessive Sweating) Botox Brand & Price",
+      "original_inquiry": "بوتوكس التعرق نوع واحد ولا اكثر من نوع وايه هي الانواع والاسعار ؟",
+      "normalized_intent_en": "What brand of Botox is used for excessive sweating (hyperhidrosis) and what is the price?",
+      "normalized_intent_ar": "ما نوع البوتوكس المستخدم لعلاج فرط التعرق وكم سعر الجلسة؟",
+      "answer_ar": "يُستخدم لعلاج التعرق نوع ديسبورت (Dysport) وسعره 2500 درهم إماراتي.",
+      "answer_en": "Dysport is used for hyperhidrosis (sweating) treatment, priced at 2500 AED.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 2500,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_treatment",
+        "notes": "Uses Dysport"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "botox",
+        "hyperhidrosis",
+        "sweating",
+        "dysport",
+        "بوتوكس_التعرق",
+        "ديسبورت"
+      ],
+      "ticket_references": [
+        "190399662"
+      ],
+      "last_updated": "2026-10-09",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-044",
+      "category": "Post-Procedure Aftercare",
+      "treatment_or_topic": "Applying Makeup After Soft Light Laser",
+      "original_inquiry": "حاجزه سوفت لايت تقدر تتمكيج بعده وبعد مده قد ايه ؟",
+      "normalized_intent_en": "How soon after a Soft Light laser session can a patient apply makeup?",
+      "normalized_intent_ar": "بعد كم ساعة من جلسة السوفت لايت يمكن وضع المكياج؟",
+      "answer_ar": "يمكن وضع المكياج بعد مرور 3 ساعات من الجلسة.",
+      "answer_en": "Makeup can be applied 3 hours after the Soft Light session.",
+      "availability_status": "allowed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "3 hours post-session"
+      },
+      "tags": [
+        "soft_light",
+        "makeup",
+        "aftercare",
+        "سوفت_لايت",
+        "مكياج"
+      ],
+      "ticket_references": [
+        "190400355",
+        "190400010"
+      ],
+      "last_updated": "2026-10-10",
+      "internal_notes": "Ticket 190400010 was placed in the Notes column in original sheet"
+    },
+    {
+      "id": "WT-045",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "Original Profhilo (IBSA) Availability",
+      "original_inquiry": "Is it the original Profhilo by IBSA?",
+      "normalized_intent_en": "Is the Profhilo used at the clinic the original product by IBSA?",
+      "normalized_intent_ar": "هل إبرة البروفايلو المتوفرة في العيادة هي الأصلية من شركة IBSA؟",
+      "answer_ar": "نعم، البروفايلو الأصلي موجود ومتوفر في العيادة.",
+      "answer_en": "Yes, original Profhilo by IBSA is available.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "profhilo",
+        "ibsa",
+        "authentic",
+        "بروفايلو"
+      ],
+      "ticket_references": [
+        "190401814"
+      ],
+      "last_updated": "2026-10-12",
+      "internal_notes": "Split from multi-part row 48"
+    },
+    {
+      "id": "WT-046",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "Rejuran Availability",
+      "original_inquiry": "Rejuran is available ? / You have Rejunar ?",
+      "normalized_intent_en": "Is Rejuran skin booster available at the clinic?",
+      "normalized_intent_ar": "هل تتوفر إبرة ريجوران (Rejuran) في العيادة؟",
+      "answer_ar": "غير متوفر حالياً في العيادة.",
+      "answer_en": "Currently not available.",
+      "availability_status": "unavailable",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "rejuran",
+        "skin_booster",
+        "ريجوران",
+        "روجيران"
+      ],
+      "ticket_references": [
+        "190401814",
+        "190407258"
+      ],
+      "last_updated": "2026-10-17",
+      "internal_notes": "Merged from row 48 and row 52"
+    },
+    {
+      "id": "WT-047",
+      "category": "Skin Treatments & Ingredients",
+      "treatment_or_topic": "Brightening Treatment Active Ingredients",
+      "original_inquiry": "What does the brightening treatment involve?",
+      "normalized_intent_en": "What ingredients or components are used in the brightening treatment?",
+      "normalized_intent_ar": "ما مكونات جلسة أو علاج التفتيح (Brightening Treatment)؟",
+      "answer_ar": "يتضمن فيتامين سي (Vitamin C)، وأحماض أمينية (Amino Acids)، وببتيدات (Peptides).",
+      "answer_en": "It involves Vitamin C, Amino Acids, and Peptides.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "brightening",
+        "vitamin_c",
+        "peptides",
+        "amino_acids",
+        "تفتيح",
+        "فيتامين_سي"
+      ],
+      "ticket_references": [
+        "190401814"
+      ],
+      "last_updated": "2026-10-12",
+      "internal_notes": "Split from multi-part row 48"
+    },
+    {
+      "id": "WT-048",
+      "category": "Hair & Scalp Diagnostics",
+      "treatment_or_topic": "Scalp Examination with Trichoscopy Device",
+      "original_inquiry": "بسالكم الدكتوره تفحص فروة الشعر بجهاز Trichoscopy ؟",
+      "normalized_intent_en": "Does the doctor examine the scalp using a Trichoscopy device?",
+      "normalized_intent_ar": "هل تفحص الطبيبة فروة الرأس باستخدام جهاز الترايكوسكوبي (Trichoscopy)؟",
+      "answer_ar": "غير متوفر حالياً في العيادة.",
+      "answer_en": "Currently not available.",
+      "availability_status": "unavailable",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "trichoscopy",
+        "scalp",
+        "hair_diagnosis",
+        "فحص_الشعر",
+        "ترايكوسكوبي"
+      ],
+      "ticket_references": [
+        "190405732"
+      ],
+      "last_updated": "2026-10-15",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-049",
+      "category": "Pregnancy & Postpartum",
+      "treatment_or_topic": "Laser Hair Removal 7 Weeks After C-Section",
+      "original_inquiry": "بسأل انا والده هسه قيصري من ٧ اسابيع ممكن اسوي ليزر ؟",
+      "normalized_intent_en": "Can a woman do laser hair removal 7 weeks after a C-section delivery?",
+      "normalized_intent_ar": "هل يمكن عمل ليزر إزالة الشعر بعد مرور 7 أسابيع على الولادة القيصرية؟",
+      "answer_ar": "نعم، يصير تسوي ليزر بعد 7 أسابيع من الولادة القيصرية.",
+      "answer_en": "Yes, it is safe and allowed to do laser hair removal 7 weeks after a C-section.",
+      "availability_status": "allowed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "7 weeks post C-section (satisfied)"
+      },
+      "tags": [
+        "c_section",
+        "postpartum",
+        "laser_hair_removal",
+        "ولادة_قيصرية",
+        "ليزر"
+      ],
+      "ticket_references": [
+        "190406598"
+      ],
+      "last_updated": "2026-10-16",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-050",
+      "category": "Clinic Devices & Equipment",
+      "treatment_or_topic": "Candela GentleMax Pro Spot Size / Handpiece Diameter",
+      "original_inquiry": "عايزه تعرف قطر راس القبضه بتاعه جهاز الكانديلا جنتل ماكس برو",
+      "normalized_intent_en": "What is the handpiece spot size diameter of the Candela GentleMax Pro device?",
+      "normalized_intent_ar": "ما قطر رأس القبضة (Spot Size) في جهاز كانديلا جنتل ماكس برو؟",
+      "answer_ar": "يختلف القطر حسب الجهاز والقطعة المستخدمة، ويتوفر مقاسات من 18 مم إلى 22 مم.",
+      "answer_en": "Spot sizes vary by device/handpiece attachment, ranging from 18 mm to 22 mm.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "candela",
+        "gentlemax_pro",
+        "spot_size",
+        "handpiece",
+        "كانديلا",
+        "جنتل_ماكس_برو"
+      ],
+      "ticket_references": [
+        "190406726"
+      ],
+      "last_updated": "2026-10-16",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-051",
+      "category": "Microneedling & RF Treatments",
+      "treatment_or_topic": "RF Microneedling Availability and Price",
+      "original_inquiry": "RF microneddeling available ?",
+      "normalized_intent_en": "Is RF Microneedling available at the clinic and what does it cost?",
+      "normalized_intent_ar": "هل تتوفر جلسة RF Microneedling في العيادة وكم سعرها؟",
+      "answer_ar": "موجود، ويبدأ السعر من 1799 درهم إماراتي (يرجى تأكيد السعر مع العيادة).",
+      "answer_en": "Available, starting from 1799 AED (please confirm exact price with the clinic).",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 1799,
+        "currency": "AED",
+        "type": "starting_from",
+        "unit": "per_session",
+        "notes": "Confirm price with clinic"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": true,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "rf_microneedling",
+        "microneedling",
+        "price",
+        "مايكرونيدلينج"
+      ],
+      "ticket_references": [
+        "190408753"
+      ],
+      "last_updated": "2026-10-19",
+      "internal_notes": "برجاء تأكيد السعر مع العيادة"
+    },
+    {
+      "id": "WT-052",
+      "category": "Piercing Services",
+      "treatment_or_topic": "Belly Button Piercing Price",
+      "original_inquiry": "عايزه تعرف سعر البيلي بيرسينج",
+      "normalized_intent_en": "What is the price for belly button piercing?",
+      "normalized_intent_ar": "كم سعر تخريم السرة (Belly Piercing)؟",
+      "answer_ar": "400 درهم إماراتي (يرجى تأكيد السعر مع العيادة).",
+      "answer_en": "400 AED (please confirm current price with the clinic).",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 400,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_procedure",
+        "notes": "Confirm price with clinic"
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": true,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "belly_piercing",
+        "piercing",
+        "price",
+        "بيرسينج",
+        "تخريم_السرة"
+      ],
+      "ticket_references": [
+        "190410320"
+      ],
+      "last_updated": "2026-10-20",
+      "internal_notes": "برجاء تأكيد السعر مع العيادة"
+    },
+    {
+      "id": "WT-053",
+      "category": "Facials & Body Care",
+      "treatment_or_topic": "Inner Thighs Facial Price",
+      "original_inquiry": "سعر الفيشال ل بين الفخذين بكم ؟",
+      "normalized_intent_en": "What is the price of a facial for the inner thighs?",
+      "normalized_intent_ar": "كم سعر جلسة الفيشل لمنطقة ما بين الفخذين؟",
+      "answer_ar": "750 درهم إماراتي للجلسة.",
+      "answer_en": "750 AED per session.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 750,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_session",
+        "notes": null
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "inner_thighs",
+        "facial",
+        "price",
+        "بين_الفخذين",
+        "فيشل"
+      ],
+      "ticket_references": [
+        "190411291"
+      ],
+      "last_updated": "2026-10-21",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-054",
+      "category": "Pigmentation & Skin Treatments",
+      "treatment_or_topic": "Permanent Freckle Removal & Alternatives",
+      "original_inquiry": "هل متاح ازاله النمش؟ وكم سعره",
+      "normalized_intent_en": "Is permanent freckle removal available and how much does it cost?",
+      "normalized_intent_ar": "هل يتوفر إجراء لإزالة النمش نهائياً وكم سعره؟",
+      "answer_ar": "لا تتوفر إجراءات لإزالة النمش نهائياً، ولكن يمكن عمل إبر تفتيح للسيطرة عليه ومنع زيادته، وتصف الطبيبة كريمات وواقي شمس (صن بلوك) لمنع تفاقمه.",
+      "answer_en": "Permanent freckle removal procedures are not available. However, brightening injections can help control freckles and prevent them from spreading, alongside doctor-prescribed creams and sunscreen.",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "Brightening injections (for control)",
+        "Doctor-prescribed topical creams & sunscreen"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "freckles",
+        "pigmentation",
+        "brightening",
+        "النمش",
+        "إزالة_النمش",
+        "تفتيح"
+      ],
+      "ticket_references": [
+        "190416417"
+      ],
+      "last_updated": "2026-10-26",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-055",
+      "category": "Injectables & Skin Boosters",
+      "treatment_or_topic": "Juvederm Volite Availability and Price",
+      "original_inquiry": "بتسأل ابره فولايت من شركه جوفيدرم متوفره ولا لا",
+      "normalized_intent_en": "Is Juvederm Volite injection available at the clinic and what is its price?",
+      "normalized_intent_ar": "هل تتوفر إبرة فولايت (Volite) من شركة جوفيدرم؟",
+      "answer_ar": "نعم، متاحة بسعر 1500 درهم إماراتي.",
+      "answer_en": "Yes, Juvederm Volite is available for 1500 AED.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": {
+        "amount": 1500,
+        "currency": "AED",
+        "type": "fixed",
+        "unit": "per_syringe",
+        "notes": null
+      },
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "juvederm",
+        "volite",
+        "skin_booster",
+        "price",
+        "فولايت",
+        "جوفيدرم"
+      ],
+      "ticket_references": [
+        "190418578"
+      ],
+      "last_updated": "2026-10-27",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-056",
+      "category": "Post-Procedure & Compatibility",
+      "treatment_or_topic": "Factor 5 Treatment 2 Weeks After Morpheus8",
+      "original_inquiry": "أنا مسويه مورفيس ف حابه احجز هالعرض الفاكتور فايف  عقب أسبوعين يستوي ؟",
+      "normalized_intent_en": "Can a patient book and undergo the Factor 5 treatment 2 weeks after Morpheus8?",
+      "normalized_intent_ar": "هل يمكن عمل جلسة فاكتور فايف (Factor 5) بعد مرور أسبوعين على جلسة مورفيس (Morpheus8)؟",
+      "answer_ar": "نعم، عادي ولا يوجد أي مانع بعد مرور أسبوعين من المورفيس.",
+      "answer_en": "Yes, it is completely fine to do Factor 5 two weeks after Morpheus8.",
+      "availability_status": "allowed",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "2 weeks post-Morpheus8 (satisfied)"
+      },
+      "tags": [
+        "morpheus8",
+        "factor_5",
+        "compatibility",
+        "مورفيس",
+        "فاكتور_فايف"
+      ],
+      "ticket_references": [
+        "190419670"
+      ],
+      "last_updated": "2026-10-28",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-057",
+      "category": "Post-Procedure Aftercare",
+      "treatment_or_topic": "Pain/Discomfort Recovery Time After Filler",
+      "original_inquiry": "عايزة تعرف فترة التعافي من الام بعد الفيلر بتاخد وقت قد ايه ؟",
+      "normalized_intent_en": "How long does pain/discomfort recovery take after getting filler injections?",
+      "normalized_intent_ar": "كم تستغرق فترة التعافي من الألم بعد حقن الفيلر؟",
+      "answer_ar": "تستغرق من 3 إلى 5 أيام حسب استجابة كل شخص.",
+      "answer_en": "It takes 3 to 5 days depending on the individual.",
+      "availability_status": "available",
+      "alternatives": [],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": false,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": "3 to 5 days recovery"
+      },
+      "tags": [
+        "filler",
+        "recovery",
+        "pain",
+        "aftercare",
+        "فيلر",
+        "تعافي"
+      ],
+      "ticket_references": [
+        "190422752"
+      ],
+      "last_updated": "2026-10-31",
+      "internal_notes": null
+    },
+    {
+      "id": "WT-058",
+      "category": "Clinic Devices & Equipment",
+      "treatment_or_topic": "XERF Device Availability & Alternative",
+      "original_inquiry": "Do you have XERF?",
+      "normalized_intent_en": "Does the clinic have the XERF skin tightening device?",
+      "normalized_intent_ar": "هل يتوفر جهاز XERF لشد البشرة في العيادة؟",
+      "answer_ar": "جهاز XERF غير متوفر، ولكن يتوفر جهاز RF بديل لشد البشرة، ويلزم عمل استشارة طبية أولاً.",
+      "answer_en": "XERF is not available, but an alternative RF skin tightening device is available (consultation required first).",
+      "availability_status": "unavailable",
+      "alternatives": [
+        "RF Skin Tightening Device (Compomat)"
+      ],
+      "pricing": null,
+      "medical_conditions_and_rules": {
+        "requires_consultation": true,
+        "requires_price_confirmation": false,
+        "contraindications": [],
+        "waiting_period": null
+      },
+      "tags": [
+        "xerf",
+        "rf",
+        "skin_tightening",
+        "device",
+        "شد_البشرة"
+      ],
+      "ticket_references": [
+        "190423795"
+      ],
+      "last_updated": "2026-10-31",
+      "internal_notes": null
+    }
+  ]
+}

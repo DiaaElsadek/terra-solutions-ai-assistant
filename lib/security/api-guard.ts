@@ -5,6 +5,9 @@
  * horizontal deployments, back this interface with Redis/Upstash.
  */
 
+import { isValidClinicId } from "@/constants/clinics";
+import type { ClinicId } from "@/types/clinic-search";
+
 export interface RateLimitDecision {
   allowed: boolean;
   remaining: number;
@@ -88,6 +91,7 @@ export interface ValidatedChatPayload {
   includeExternalSearch: boolean;
   preferredProvider?: "auto" | "openai" | "gemini" | "mock" | "local_fallback";
   stream?: boolean;
+  clinicId?: ClinicId;
 }
 
 export function validateChatRequestPayload(
@@ -157,6 +161,14 @@ export function validateChatRequestPayload(
       ? obj.preferredProvider
       : "auto";
 
+  let clinicId: ClinicId | undefined = undefined;
+  if (obj.clinicId !== undefined && obj.clinicId !== null && obj.clinicId !== "") {
+    if (!isValidClinicId(obj.clinicId)) {
+      return { ok: false, error: "Invalid clinic identifier.", status: 400 };
+    }
+    clinicId = obj.clinicId;
+  }
+
   return {
     ok: true,
     data: {
@@ -165,6 +177,7 @@ export function validateChatRequestPayload(
       includeExternalSearch: obj.includeExternalSearch === true,
       preferredProvider,
       stream: obj.stream === true,
+      ...(clinicId ? { clinicId } : {}),
     },
   };
 }

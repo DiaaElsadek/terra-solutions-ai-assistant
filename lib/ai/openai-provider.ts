@@ -78,6 +78,7 @@ export const openaiProvider: AIProvider = {
       maxChars: config.maxContextChars,
       externalResults: request.externalResults,
       externalSearchNote: request.externalSearchNote,
+      clinicContext: request.clinicContext,
     });
 
     const systemContent = buildSystemPromptWithContext(pkg.contextPackage);

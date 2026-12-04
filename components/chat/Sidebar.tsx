@@ -15,7 +15,6 @@ import Link from "next/link";
 import { clsx } from "clsx";
 import type { AuthUser } from "@/types";
 import type { DateGroupedConversations } from "@/hooks/useConversations";
-import { BrandLogo } from "@/components/ui/BrandLogo";
 import { TerraMark } from "@/components/branding/TerraMark";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
@@ -88,9 +87,11 @@ export function Sidebar({
       aria-label="Conversation history sidebar"
       className="flex h-full w-72 flex-col border-r border-border bg-sidebar"
     >
-      {/* Top brand & collapse */}
+      {/* Top conversations header & collapse */}
       <div className="flex h-14 items-center justify-between gap-2 px-3.5 border-b border-border/80 shrink-0">
-        <BrandLogo href={ROUTES.home} subtitle="Solutions Assistant" size="sm" priority />
+        <span className="font-display text-xs font-semibold uppercase tracking-wider text-foreground-muted">
+          Conversations
+        </span>
         <div className="flex items-center gap-1">
           <button
             type="button"

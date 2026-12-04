@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { AlertTriangle } from "lucide-react";
 import { useAuth } from "@/lib/auth/context";
+import { useClinic } from "@/lib/clinic/context";
 import { useConversations } from "@/hooks/useConversations";
 import { useChat } from "@/hooks/useChat";
 import { Sidebar } from "./Sidebar";
@@ -21,6 +22,7 @@ import { ROUTES } from "@/constants/config";
  */
 export function ChatWorkspace() {
   const { user, signOut } = useAuth();
+  const { selectedClinic } = useClinic();
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -56,6 +58,7 @@ export function ChatWorkspace() {
     setActiveConversation,
     createNewChat,
     refreshSummaries,
+    selectedClinicId: selectedClinic.id,
   });
 
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -110,7 +113,7 @@ export function ChatWorkspace() {
   const messages = activeConversation?.messages || [];
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-background text-foreground">
+    <div className="flex h-full w-full overflow-hidden bg-background text-foreground">
       <Sidebar
         user={user}
         groupedSummaries={groupedSummaries}
@@ -136,6 +139,7 @@ export function ChatWorkspace() {
       <main className="flex flex-1 flex-col min-w-0 h-full">
         <ChatHeader
           title={activeConversation?.title || "New Conversation"}
+          selectedClinic={selectedClinic}
           hasMessages={messages.length > 0}
           sidebarCollapsed={sidebarCollapsed}
           onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
@@ -159,6 +163,7 @@ export function ChatWorkspace() {
           messages={messages}
           isGenerating={isGenerating}
           userName={user?.fullName}
+          selectedClinic={selectedClinic}
           onSelectPrompt={(text) => void sendMessage(text)}
           onRetry={() => void retryLastResponse()}
         />

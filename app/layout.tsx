@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { AuthProvider } from "@/lib/auth/context";
+import { ClinicProvider } from "@/lib/clinic/context";
 import { AppEntranceLoader } from "@/components/branding/AppEntranceLoader";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { THEME_INIT_SCRIPT } from "@/lib/theme/theme-script";
@@ -64,8 +65,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <ThemeProvider>
           <AuthProvider>
-            <AppEntranceLoader />
-            {children}
+            <ClinicProvider>
+              <AppEntranceLoader />
+              {children}
+            </ClinicProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

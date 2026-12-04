@@ -214,6 +214,7 @@ export const geminiProvider: AIProvider = {
       maxChars: config.maxContextChars,
       externalResults: request.externalResults,
       externalSearchNote: request.externalSearchNote,
+      clinicContext: request.clinicContext,
     });
 
     const systemInstruction = buildSystemPromptWithContext(pkg.contextPackage);

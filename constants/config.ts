@@ -34,6 +34,8 @@ export const STORAGE_KEYS = {
   preferences: "terra_v1_preferences",
   /** Persisted UI color theme ("light" | "dark"). */
   theme: "terra_v1_theme",
+  /** Currently selected clinic context ID across authenticated workspace routes. */
+  selectedClinic: "terra_v1_selected_clinic",
   /** Schema version marker for migration detection. */
   schemaVersion: "terra_v1_schema_version",
 } as const;
@@ -52,5 +54,6 @@ export const ROUTES = {
   signIn: "/signin",
   signUp: "/signup",
   chat: "/chat",
+  search: "/search",
 } as const;
 

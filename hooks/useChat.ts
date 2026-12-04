@@ -2,8 +2,9 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
-import type { Conversation, Message, MessageSource } from "@/types";
+import type { ClinicId, Conversation, Message, MessageSource } from "@/types";
 import type { AIResponse } from "@/lib/ai/types";
+import { DEFAULT_CLINIC_ID } from "@/constants/clinics";
 import * as convStore from "@/lib/storage/conversations";
 
 export interface ProviderStatusInfo {
@@ -17,6 +18,7 @@ interface UseChatOptions {
   setActiveConversation: (conv: Conversation | null) => void;
   createNewChat: () => Conversation;
   refreshSummaries: () => void;
+  selectedClinicId?: ClinicId;
 }
 
 interface StreamMetaFrame {
@@ -59,6 +61,7 @@ export function useChat({
   setActiveConversation,
   createNewChat,
   refreshSummaries,
+  selectedClinicId = DEFAULT_CLINIC_ID,
 }: UseChatOptions) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
@@ -67,6 +70,18 @@ export function useChat({
     useState<ProviderStatusInfo | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
+  const activeClinicIdRef = useRef<ClinicId>(selectedClinicId);
+
+  // Abort any in-flight response if the user switches clinics so stale clinic data cannot render
+  useEffect(() => {
+    if (activeClinicIdRef.current !== selectedClinicId) {
+      activeClinicIdRef.current = selectedClinicId;
+      if (abortRef.current) {
+        abortRef.current.abort();
+        abortRef.current = null;
+      }
+    }
+  }, [selectedClinicId]);
 
   useEffect(() => {
     let active = true;
@@ -102,6 +117,7 @@ export function useChat({
       abortRef.current = controller;
       setIsGenerating(true);
 
+      const requestClinicId = activeClinicIdRef.current;
       const assistantId = uuidv4();
       const createdTs = new Date().toISOString();
       let streamedText = "";
@@ -110,7 +126,10 @@ export function useChat({
       let completedPayload: AIResponse | null = null;
 
       const updateStreamingUI = (partialMsg: Message) => {
-        if (convStore.getActiveConversationId() === convId) {
+        if (
+          activeClinicIdRef.current === requestClinicId &&
+          convStore.getActiveConversationId() === convId
+        ) {
           setActiveConversation({
             ...baseConv,
             messages: [...historyBeforeTurn, partialMsg],
@@ -132,6 +151,7 @@ export function useChat({
               .slice(-12)
               .map((m) => ({ role: m.role, content: m.content })),
             includeExternalSearch,
+            clinicId: requestClinicId,
             stream: true,
           }),
         });
@@ -191,6 +211,10 @@ export function useChat({
           }
         }
 
+        if (activeClinicIdRef.current !== requestClinicId) {
+          return;
+        }
+
         if (completedPayload) {
           const finalMsg: Message = {
             id: assistantId,
@@ -230,6 +254,10 @@ export function useChat({
         }
         refreshSummaries();
       } catch {
+        if (activeClinicIdRef.current !== requestClinicId) {
+          // Clinic switched mid-flight; discard stale error/abort output cleanly
+          return;
+        }
         if (controller.signal.aborted) {
           const partialContent = streamedText.trim();
           const stoppedMsg: Message = partialContent

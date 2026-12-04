@@ -723,7 +723,106 @@ export const localFallbackProvider: AIProvider = {
       );
     }
 
-    // 7. Strict honest abstention when unavailable, unsupported compound (e.g. hair botox), nonexistent clinic/device, or diagnosis
+    // 7. Clinic-specific verified FAQ fallback when general catalog has no match (strictly isolated to enabled clinic)
+    if (
+      (confidence === "none" || results.length === 0) &&
+      request.clinicContext?.clinic.enabled &&
+      request.clinicContext.faqMatches &&
+      request.clinicContext.faqMatches.length > 0
+    ) {
+      const topFaq = request.clinicContext.faqMatches[0];
+      const clinicLabel = request.clinicContext.clinic.name;
+      const blocks: RichResponseBlock[] = [
+        {
+          type: "badge",
+          label: arabic
+            ? `${request.clinicContext.clinic.nameAr} · سجل معتمد (${topFaq.id})`
+            : `${clinicLabel} · Verified Clinic FAQ (${topFaq.id})`,
+          tone: "success",
+        },
+        {
+          type: "heading",
+          level: 2,
+          text: topFaq.treatmentOrTopic,
+          tone: "accent",
+        },
+        {
+          type: "paragraph",
+          text: arabic ? topFaq.answerAr : topFaq.answerEn,
+          tone: "default",
+        },
+      ];
+
+      if (topFaq.pricing) {
+        const priceRange = topFaq.pricing.max_amount
+          ? `${topFaq.pricing.amount}–${topFaq.pricing.max_amount}`
+          : String(topFaq.pricing.amount);
+        blocks.push({
+          type: "metric",
+          label: arabic ? `السعر (${topFaq.pricing.type})` : `Pricing (${topFaq.pricing.type})`,
+          value: `${priceRange} ${topFaq.pricing.currency} (${topFaq.pricing.unit})`,
+          tone: "success",
+        });
+      }
+
+      if (topFaq.medicalRules.requires_price_confirmation) {
+        blocks.push({
+          type: "callout",
+          tone: "warning",
+          title: arabic ? "تنبيه تأكيد السعر" : "Price Confirmation Required",
+          text: arabic
+            ? "يرجى تأكيد السعر الدقيق الحالي مع العيادة قبل التأكيد النهائي."
+            : "Exact current price must be confirmed with the clinic.",
+        });
+      }
+
+      if (topFaq.medicalRules.requires_consultation) {
+        blocks.push({
+          type: "callout",
+          tone: "info",
+          title: arabic ? "استشارة طبية مطلوبة" : "Consultation Required",
+          text: arabic
+            ? "يلزم استشارة الطبيب أو الأخصائية لتقييم الحالة وتأكيد الأهلية قبل الإجراء."
+            : "A specialist or doctor consultation is required before confirming eligibility.",
+        });
+      }
+
+      if (topFaq.alternatives.length > 0) {
+        blocks.push({
+          type: "list",
+          style: "bullet",
+          title: arabic ? "البدائل الموثقة" : "Documented Alternatives",
+          items: topFaq.alternatives,
+          tone: "info",
+        });
+      }
+
+      const rich: RichAIResponse = {
+        schemaVersion: "1.0",
+        language: lang,
+        status: request.clinicContext.faqMatches.length > 1 ? "partial" : "success",
+        answer: {
+          summary: arabic ? topFaq.answerAr : topFaq.answerEn,
+          blocks,
+        },
+        sources: [],
+        meta: { ...metaBase, grounded: true },
+      };
+
+      return withFallbackMeta(
+        buildFinalAIResponse({
+          rich,
+          sources: [],
+          externalSources,
+          intent: classified.intent,
+          confidenceLevel: "strong",
+          requiresClarification: false,
+          warnings: [],
+        })
+      );
+    }
+
+    // 8. Strict honest abstention when unavailable, unsupported compound (e.g. hair botox), nonexistent clinic/device, or diagnosis
     if (confidence === "none" || results.length === 0) {
       const unavailableMsg = arabic
         ? UNAVAILABLE_KNOWLEDGE_MESSAGES.ar

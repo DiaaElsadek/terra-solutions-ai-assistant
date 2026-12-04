@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { TerraMark } from "@/components/branding/TerraMark";
 import type { Message } from "@/types";
+import type { ClinicPublicInfo } from "@/types/clinic-search";
 import { MessageBubble } from "./MessageBubble";
 import { TypingIndicator } from "./TypingIndicator";
 import { SuggestedPrompts } from "./SuggestedPrompts";
@@ -11,6 +12,7 @@ interface ChatMessagesProps {
   messages: Message[];
   isGenerating: boolean;
   userName?: string;
+  selectedClinic?: ClinicPublicInfo;
   onSelectPrompt: (prompt: string) => void;
   onRetry: () => void;
 }
@@ -23,6 +25,7 @@ export function ChatMessages({
   messages,
   isGenerating,
   userName,
+  selectedClinic,
   onSelectPrompt,
   onRetry,
 }: ChatMessagesProps) {
@@ -48,7 +51,8 @@ export function ChatMessages({
 
           <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/8 px-3 py-0.5 text-[11px] font-medium text-primary">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Terra Solutions Assistant · Internal Knowledge Hub
+            Terra Solutions Assistant ·{" "}
+            {selectedClinic ? selectedClinic.name : "Internal Knowledge Hub"}
           </span>
 
           <h2

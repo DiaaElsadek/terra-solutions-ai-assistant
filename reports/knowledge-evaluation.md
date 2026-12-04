@@ -1,6 +1,6 @@
 # Terra Solutions AI Knowledge Evaluation Report
 
-**Generated:** 2026-11-25T21:58:54.855Z
+**Generated:** 2026-12-04T20:46:43.913Z
 **Evaluation Set:** `evaluation/questions.json` (118 bilingual, typo, comparison, follow-up, and abstention cases)
 
 ## Summary Metrics

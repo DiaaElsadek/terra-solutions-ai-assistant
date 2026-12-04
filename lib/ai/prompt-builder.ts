@@ -7,6 +7,7 @@
 import type { Message, MessageSource } from "@/types";
 import type { KnowledgeRecord } from "@/types/knowledge";
 import type { RetrievalOutput } from "@/lib/knowledge/retriever";
+import type { ClinicChatContext } from "@/lib/ai/types";
 import { buildGoogleSheetCellLink } from "@/lib/knowledge/source-links";
 import type { ExternalSearchResult } from "@/lib/search/types";
 import { SYSTEM_PROMPT } from "@/constants/prompts";
@@ -20,6 +21,7 @@ export function buildContextPackage(
     externalResults?: ExternalSearchResult[];
     externalSearchNote?: string;
     contextualAnchors?: string[];
+    clinicContext?: ClinicChatContext;
   } = {}
 ): {
   contextPackage: string;
@@ -128,6 +130,47 @@ export function buildContextPackage(
         retrievedRecords.push(rel);
         charCount += relBlock.length;
       }
+    }
+  }
+
+  if (options.clinicContext) {
+    const { clinic, faqMatches, unavailableFaqNotice } = options.clinicContext;
+    const branchLabel = clinic.branchEn ? ` | Branch: ${clinic.branchEn} (${clinic.branchAr})` : "";
+    parts.push(
+      `SELECTED CLINIC CONTEXT: ${clinic.name} (${clinic.nameAr})${branchLabel} | id=${clinic.id} | clinicFaqKnowledgeBaseAvailable=${clinic.enabled}\n` +
+        (clinic.enabled
+          ? "Use verified FAQ entries below ONLY for this selected clinic; never quote another clinic's FAQ entries."
+          : unavailableFaqNotice ||
+            `No clinic-specific FAQ JSON exists for ${clinic.name} yet. NEVER reuse Well Touch or other clinics' FAQ entries for ${clinic.name}.`)
+    );
+
+    if (clinic.enabled && faqMatches && faqMatches.length > 0) {
+      parts.push(
+        `=== VERIFIED CLINIC-SPECIFIC FAQS (${clinic.name.toUpperCase()} ONLY) ===\n` +
+          faqMatches
+            .map((m) =>
+              [
+                `FAQ ID: ${m.id} | Topic: ${m.treatmentOrTopic} | Status: ${m.availabilityStatus}`,
+                `Answer (AR): ${m.answerAr}`,
+                `Answer (EN): ${m.answerEn}`,
+                m.pricing
+                  ? `Pricing: ${m.pricing.amount}${m.pricing.max_amount ? `-${m.pricing.max_amount}` : ""} ${m.pricing.currency} (${m.pricing.type}, ${m.pricing.unit})`
+                  : "",
+                m.medicalRules.requires_consultation
+                  ? "Rule: Requires specialist/doctor consultation before confirming eligibility."
+                  : "",
+                m.medicalRules.requires_price_confirmation
+                  ? "Rule: Exact price must be confirmed with the clinic."
+                  : "",
+                m.alternatives.length > 0
+                  ? `Documented Alternatives: ${m.alternatives.join(", ")}`
+                  : "",
+              ]
+                .filter(Boolean)
+                .join("\n")
+            )
+            .join("\n---\n")
+      );
     }
   }
 

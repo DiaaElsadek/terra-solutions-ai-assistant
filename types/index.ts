@@ -20,6 +20,18 @@ export type {
   KnowledgeCategoryInfo,
 } from "./knowledge";
 
+export type {
+  ClinicId,
+  ClinicConfig,
+  ClinicPublicInfo,
+  ClinicFaqEntry,
+  ClinicFaqDataset,
+  ClinicFaqPricing,
+  ClinicFaqMedicalRules,
+  ClinicSearchResultItem,
+  ClinicSearchResponse,
+} from "./clinic-search";
+
 /** User preferences stored locally. */
 export interface UserPreferences {
   sidebarCollapsed: boolean;

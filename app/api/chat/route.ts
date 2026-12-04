@@ -13,6 +13,11 @@
  */
 
 import { NextResponse } from "next/server";
+import { getClinicConfig, toPublicClinicInfo } from "@/constants/clinics";
+import {
+  buildUnavailableClinicMessage,
+  searchClinicKnowledgeBase,
+} from "@/lib/clinic-search/search-engine";
 import { knowledgeRetriever } from "@/lib/knowledge/retriever";
 import { resolveContextualQuery } from "@/lib/knowledge/context-query";
 import { buildContextPackage } from "@/lib/ai/prompt-builder";
@@ -31,7 +36,7 @@ import {
   validateChatRequestPayload,
 } from "@/lib/security/api-guard";
 import type { Message } from "@/types";
-import type { AIRequest, AIResponse } from "@/lib/ai/types";
+import type { AIRequest, AIResponse, ClinicChatContext } from "@/lib/ai/types";
 
 export async function GET() {
   return NextResponse.json({
@@ -137,8 +142,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const { message, history, includeExternalSearch, preferredProvider, stream } =
-    validated.data;
+  const {
+    message,
+    history,
+    includeExternalSearch,
+    preferredProvider,
+    stream,
+    clinicId,
+  } = validated.data;
 
   // 3. Follow-up context resolution + Server-side canonical knowledge retrieval
   const contextual = resolveContextualQuery(message, history);
@@ -154,6 +165,34 @@ export async function POST(request: Request) {
       },
       { status: 500 }
     );
+  }
+
+  // 3b. Optional clinic-isolated FAQ context when client provides validated clinicId
+  let clinicContext: ClinicChatContext | undefined = undefined;
+  if (clinicId) {
+    const clinicCfg = getClinicConfig(clinicId);
+    const publicClinic = toPublicClinicInfo(clinicCfg);
+    if (clinicCfg.enabled) {
+      try {
+        const faqSearch = await searchClinicKnowledgeBase(
+          clinicCfg.id,
+          contextual.effectiveQuery,
+          { useAI: false, maxResults: 2, signal: request.signal }
+        );
+        clinicContext = {
+          clinic: publicClinic,
+          faqMatches: faqSearch.results,
+        };
+      } catch {
+        clinicContext = { clinic: publicClinic, faqMatches: [] };
+      }
+    } else {
+      clinicContext = {
+        clinic: publicClinic,
+        faqMatches: [],
+        unavailableFaqNotice: buildUnavailableClinicMessage(publicClinic).en,
+      };
+    }
   }
 
   // 4. Optional secondary external Google Search
@@ -177,6 +216,7 @@ export async function POST(request: Request) {
     externalResults,
     externalSearchNote,
     contextualAnchors: contextual.extractedAnchors,
+    clinicContext,
   });
 
   // 5. Provider resolution
@@ -195,6 +235,7 @@ export async function POST(request: Request) {
     systemPrompt: TERRA_SYSTEM_PROMPT,
     contextPackage: pkg.contextPackage,
     retrieval,
+    clinicContext,
     externalResults,
     externalSearchNote,
     signal: request.signal,
