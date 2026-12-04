@@ -9,6 +9,7 @@ import { TypingIndicator } from "./TypingIndicator";
 import { SuggestedPrompts } from "./SuggestedPrompts";
 
 interface ChatMessagesProps {
+  conversationId?: string;
   messages: Message[];
   isGenerating: boolean;
   userName?: string;
@@ -19,9 +20,11 @@ interface ChatMessagesProps {
 
 /**
  * Scrollable conversation area with viewport-safe centering (`my-auto`),
- * smooth scroll-to-bottom updates, and branded welcome experience.
+ * scrolling to the top of the last assistant response when opening a conversation,
+ * and smooth scroll-to-bottom updates during active generation.
  */
 export function ChatMessages({
+  conversationId,
   messages,
   isGenerating,
   userName,
@@ -30,10 +33,8 @@ export function ChatMessages({
   onRetry,
 }: ChatMessagesProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages.length, isGenerating]);
+  const lastAssistantRef = useRef<HTMLDivElement>(null);
+  const prevConvIdRef = useRef<string | undefined>(undefined);
 
   let lastAssistantIdx = -1;
   for (let i = messages.length - 1; i >= 0; i--) {
@@ -42,6 +43,25 @@ export function ChatMessages({
       break;
     }
   }
+
+  useEffect(() => {
+    const isConversationSwitch = prevConvIdRef.current !== conversationId;
+    prevConvIdRef.current = conversationId;
+
+    if (isConversationSwitch) {
+      if (lastAssistantRef.current) {
+        lastAssistantRef.current.scrollIntoView({
+          behavior: "auto",
+          block: "start",
+        });
+      } else {
+        bottomRef.current?.scrollIntoView({ behavior: "auto" });
+      }
+      return;
+    }
+
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [conversationId, messages.length, isGenerating]);
 
   if (messages.length === 0 && !isGenerating) {
     return (
@@ -86,13 +106,18 @@ export function ChatMessages({
     >
       <div className="mx-auto max-w-3xl space-y-6 pb-2">
         {messages.map((msg, idx) => (
-          <MessageBubble
+          <div
             key={msg.id}
-            message={msg}
-            userName={userName}
-            isLastAssistant={idx === lastAssistantIdx}
-            onRetry={onRetry}
-          />
+            ref={idx === lastAssistantIdx ? lastAssistantRef : undefined}
+            className="scroll-mt-4"
+          >
+            <MessageBubble
+              message={msg}
+              userName={userName}
+              isLastAssistant={idx === lastAssistantIdx}
+              onRetry={onRetry}
+            />
+          </div>
         ))}
         {isGenerating && <TypingIndicator />}
         <div ref={bottomRef} />

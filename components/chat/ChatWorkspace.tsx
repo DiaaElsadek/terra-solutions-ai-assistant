@@ -160,6 +160,7 @@ export function ChatWorkspace() {
         )}
 
         <ChatMessages
+          conversationId={activeConversation?.id}
           messages={messages}
           isGenerating={isGenerating}
           userName={user?.fullName}
