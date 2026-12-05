@@ -4,6 +4,10 @@ import { AuthGuard } from "@/components/auth/AuthGuard";
 import { KnowledgeSearchWorkspace } from "@/components/search/KnowledgeSearchWorkspace";
 import { Spinner } from "@/components/ui/Spinner";
 
+// This workspace is gated by client-side auth state and cannot render a
+// meaningful instant shell, so opt it out of instant-navigation validation.
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Knowledge Search",
   description:
