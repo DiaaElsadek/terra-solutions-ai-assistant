@@ -38,6 +38,8 @@ export function MessageHeader({
     !hideBadgeOnPlain && confidenceLevel
       ? CONFIDENCE_LABELS[confidenceLevel]
       : undefined;
+  // A "Direct KB Match" provenance badge contradicts "Unavailable in KB".
+  const showFallbackBadge = isFallbackActive && confidenceLevel !== "none";
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -53,7 +55,7 @@ export function MessageHeader({
           </Badge>
         )}
 
-        {isFallbackActive && (
+        {showFallbackBadge && (
           <span
             title="Answered directly from Terra Solutions' approved internal knowledge records."
             className="inline-flex items-center gap-1 rounded-full border border-border bg-background-secondary/80 px-2 py-0.5 text-[10px] font-medium text-foreground-muted"

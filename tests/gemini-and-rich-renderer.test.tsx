@@ -343,7 +343,8 @@ describe("AIResponseRenderer Safe UI & RTL/LTR Presentation", () => {
     assert.ok(html.includes("#gid=192726685&amp;range=A1"));
     assert.ok(html.includes("—"), "Empty cell should display clean placeholder dash");
     assert.equal(html.includes("<script>"), false, "Must strip script tags cleanly");
-    assert.ok(html.includes("bg-emerald-500/10"));
+    assert.ok(html.includes("bg-surface-inset/85"), "Metrics render as a hairline strip");
+    assert.ok(html.includes("text-emerald-700"), "Success metric keeps semantic color");
     assert.ok(html.includes("bg-amber-500/10"));
   });
 });

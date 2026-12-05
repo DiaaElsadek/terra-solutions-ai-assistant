@@ -141,33 +141,55 @@ export function ChatMessages({
 
   if (messages.length === 0 && !isGenerating) {
     return (
-      <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8 flex flex-col">
-        <div className="my-auto mx-auto w-full max-w-3xl flex flex-col items-center text-center terra-animate-in">
-          <TerraMark size="lg" variant="tile" className="mb-3.5" />
+      <div className="relative flex flex-1 flex-col overflow-y-auto px-4 py-8 sm:px-6 sm:py-10">
+        <div
+          aria-hidden="true"
+          className="terra-dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_68%)]"
+        />
 
-          <span className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/8 px-3 py-0.5 text-[11px] font-medium text-primary">
+        <div className="terra-animate-in relative my-auto mx-auto flex w-full max-w-3xl flex-col items-center text-center">
+          <div className="relative mb-5">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -m-5 rounded-full bg-primary/12 blur-2xl"
+            />
+            <TerraMark size="lg" variant="tile" className="relative" />
+          </div>
+
+          <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/8 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-primary">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-            Terra Solutions Assistant ·{" "}
-            {selectedClinic ? selectedClinic.name : "Internal Knowledge Hub"}
+            Terra Solutions · Internal intelligence
           </span>
 
-          <h2
+          <h1
             dir="rtl"
-            className="font-display text-xl sm:text-[26px] font-bold text-foreground tracking-tight leading-snug"
+            className="font-display text-[24px] font-bold leading-snug tracking-tight text-foreground sm:text-[30px]"
           >
             أهلًا بيك، اسأل عن أي خدمة أو جهاز أو سعر
-          </h2>
+          </h1>
           <p
             dir="rtl"
-            className="mt-1.5 text-[13.5px] sm:text-sm text-terra-ink/90 max-w-xl leading-relaxed"
+            className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-terra-ink/90 sm:text-sm"
           >
             استرجاع فوري للأسعار الموثقة، العروض، مواصفات الأجهزة، وقواعد الحمل والرضاعة أثناء المكالمة.
           </p>
-          <p className="mt-1 mb-6 text-xs text-foreground-muted/85 max-w-lg leading-relaxed">
+          <p className="mt-1.5 max-w-lg text-[11.5px] leading-relaxed text-foreground-muted/80">
             Ask naturally in Arabic or English — every answer traces back to Terra&apos;s verified sheets.
           </p>
 
-          <SuggestedPrompts onSelect={onSelectPrompt} disabled={isGenerating} />
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/75 px-2.5 py-1 text-[10.5px] font-medium text-foreground-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              {selectedClinic ? selectedClinic.name : "Internal Knowledge Hub"}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/75 px-2.5 py-1 text-[10.5px] font-medium text-foreground-muted">
+              Verified records only
+            </span>
+          </div>
+
+          <div className="mt-7 w-full">
+            <SuggestedPrompts onSelect={onSelectPrompt} disabled={isGenerating} />
+          </div>
         </div>
       </div>
     );

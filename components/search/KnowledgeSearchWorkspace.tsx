@@ -184,18 +184,17 @@ export function KnowledgeSearchWorkspace() {
         {/* Page Heading + Active Clinic Context Banner */}
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary">
-                  <ShieldCheck className="h-4 w-4" />
-                </span>
-                <h1 className="font-display text-2xl sm:text-[28px] font-bold text-foreground tracking-tight">
-                  Knowledge Search
-                </h1>
-              </div>
-              <p className="text-sm text-foreground-muted max-w-2xl leading-relaxed">
-                Ask any operational or FAQ question in Arabic or English to retrieve
-                the exact verified answer from the active clinic&apos;s knowledge base.
+            <div className="space-y-1.5">
+              <span className="terra-eyebrow flex items-center gap-1.5">
+                <ShieldCheck className="h-3 w-3 text-primary" />
+                Clinic intelligence
+              </span>
+              <h1 className="font-display text-[26px] font-bold tracking-tight text-foreground sm:text-[30px]">
+                Knowledge Search
+              </h1>
+              <p className="max-w-2xl text-[13.5px] leading-relaxed text-foreground-muted">
+                Retrieve the exact verified answer from the active clinic&apos;s
+                knowledge base — in Arabic or English, without AI rewriting.
               </p>
             </div>
           </div>
@@ -222,10 +221,8 @@ export function KnowledgeSearchWorkspace() {
               </div>
 
               <div className="min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-medium uppercase tracking-wider text-foreground-muted">
-                    Active Clinic
-                  </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="terra-eyebrow">Active clinic</span>
                   <span className="text-sm font-bold text-foreground">
                     {selectedClinic.name}
                   </span>
@@ -235,6 +232,11 @@ export function KnowledgeSearchWorkspace() {
                   >
                     ({selectedClinic.nameAr})
                   </span>
+                  {selectedClinic.branchEn && (
+                    <span className="rounded-md border border-primary/25 bg-primary/8 px-1.5 py-0.5 text-[10px] font-medium text-primary">
+                      {selectedClinic.branchEn}
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-foreground-muted">
                   {selectedClinic.enabled
@@ -252,56 +254,70 @@ export function KnowledgeSearchWorkspace() {
 
         {/* Search Composer */}
         <section>
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <div className="terra-panel rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-ring transition-all">
-              <div className="relative flex-1 flex items-center">
-                <Search className="pointer-events-none absolute start-3.5 h-4 w-4 text-foreground-muted" />
-                <input
-                  ref={inputRef}
-                  type="text"
-                  dir="auto"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={
-                    selectedClinic.enabled
-                      ? `Search ${selectedClinic.name} FAQs in Arabic or English… (مثال: هل متاح فيشل بيكيني؟)`
-                      : `No knowledge base available for ${selectedClinic.name} yet`
-                  }
-                  aria-label={`Search ${selectedClinic.name} knowledge base`}
-                  className="w-full h-11 bg-transparent ps-10 pe-9 text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery("");
-                      setSearchState({
-                        clinicId: selectedClinicId,
-                        isLoading: false,
-                        response: null,
-                        error: null,
-                      });
-                      inputRef.current?.focus();
-                    }}
-                    aria-label="Clear search query"
-                    className="absolute end-2.5 p-1 rounded-md text-foreground-muted hover:text-foreground hover:bg-background-tertiary transition-colors cursor-pointer"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                )}
+          <form onSubmit={handleSubmit} className="space-y-2.5">
+            <div className="terra-composer-surface rounded-2xl p-2">
+              <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+                <div className="relative flex flex-1 items-center">
+                  <Search className="pointer-events-none absolute start-3.5 h-4 w-4 text-foreground-muted" />
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    dir="auto"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={
+                      selectedClinic.enabled
+                        ? `Search ${selectedClinic.name} FAQs in Arabic or English… (مثال: هل متاح فيشل بيكيني؟)`
+                        : `No knowledge base available for ${selectedClinic.name} yet`
+                    }
+                    aria-label={`Search ${selectedClinic.name} knowledge base`}
+                    className="h-11 w-full bg-transparent ps-10 pe-9 text-sm text-foreground placeholder:text-foreground-muted/60 focus:outline-none"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        setSearchState({
+                          clinicId: selectedClinicId,
+                          isLoading: false,
+                          response: null,
+                          error: null,
+                        });
+                        inputRef.current?.focus();
+                      }}
+                      aria-label="Clear search query"
+                      className="absolute end-2.5 rounded-md p-1 text-foreground-muted transition-colors hover:bg-background-tertiary hover:text-foreground cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  isLoading={isLoading}
+                  disabled={!query.trim()}
+                  leftIcon={<Search className="h-4 w-4" />}
+                  className="h-11 shrink-0 rounded-xl px-5"
+                >
+                  Search
+                </Button>
               </div>
 
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                isLoading={isLoading}
-                disabled={!query.trim()}
-                leftIcon={<Search className="h-4 w-4" />}
-                className="h-11 px-5 rounded-xl shrink-0"
-              >
-                Search
-              </Button>
+              <div className="mt-1 flex items-center justify-between gap-2 border-t border-border/50 px-2 pb-0.5 pt-1.5 text-[10px] text-foreground-muted/65">
+                <span className="inline-flex min-w-0 items-center gap-1">
+                  <ShieldCheck className="h-3 w-3 shrink-0 text-primary" />
+                  <span className="truncate">
+                    Searching within {selectedClinic.name} only
+                  </span>
+                </span>
+                <span className="hidden shrink-0 sm:inline">
+                  Press Enter · exact stored answer
+                </span>
+              </div>
             </div>
 
             {/* Quick Sample Queries (Strictly for Enabled Clinic Only) */}
@@ -434,16 +450,46 @@ export function KnowledgeSearchWorkspace() {
                 <p
                   dir={response.selectedLanguage === "ar" ? "rtl" : "ltr"}
                   className={clsx(
-                    "text-sm text-foreground-muted leading-relaxed",
+                    "text-sm leading-relaxed text-foreground-muted",
                     response.selectedLanguage === "ar" && "font-arabic"
                   )}
                 >
-                  {response.message?.selected}
+                  {response.message?.selected ||
+                    (response.selectedLanguage === "ar"
+                      ? "لم نعثر على تطابق مؤكد لسؤالك داخل سجلات هذه العيادة."
+                      : "No confirmed match was found for your question inside this clinic's records.")}
                 </p>
-                <p className="text-xs text-foreground-subtle pt-1">
+                {response.query && (
+                  <p
+                    dir="auto"
+                    className="mx-auto inline-block max-w-full truncate rounded-lg border border-border/70 bg-background-secondary px-2.5 py-1 text-[11px] text-foreground-muted"
+                  >
+                    “{response.query}”
+                  </p>
+                )}
+                <p className="pt-1 text-xs text-foreground-subtle">
                   Searched strictly within {response.clinic.name} (
                   {response.metadata.entryCount} verified FAQ entries).
                 </p>
+                <div className="pt-1">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setQuery("");
+                      setSearchState({
+                        clinicId: selectedClinicId,
+                        isLoading: false,
+                        response: null,
+                        error: null,
+                      });
+                      inputRef.current?.focus();
+                    }}
+                    leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+                  >
+                    Try another question
+                  </Button>
+                </div>
               </div>
             </Card>
           )}
@@ -454,6 +500,16 @@ export function KnowledgeSearchWorkspace() {
             response &&
             (response.status === "matched" || response.status === "ambiguous") && (
               <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
+                  <span className="terra-eyebrow">
+                    {response.results.length} verified{" "}
+                    {response.results.length === 1 ? "match" : "matches"}
+                  </span>
+                  <span className="text-[10.5px] text-foreground-muted">
+                    {response.clinic.name} · verbatim clinic record
+                  </span>
+                </div>
+
                 {response.status === "ambiguous" && (
                   <div
                     role="note"

@@ -44,7 +44,7 @@ export function BrandLogo({
       {!compact && subtitle && (
         <span
           className={clsx(
-            "border-l border-border/80 pl-2.5 text-[11px] font-medium text-foreground-muted leading-tight truncate",
+            "border-s border-border/80 ps-2.5 text-[11px] font-medium text-foreground-muted leading-tight truncate",
             hideSubtitleOnMobile && "hidden sm:inline-block"
           )}
         >

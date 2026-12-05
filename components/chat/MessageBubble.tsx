@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { stripSemanticTags } from "@/lib/ai/response-schema";
 import { detectTextDirection, dirAlignClass } from "@/lib/i18n/bidi";
-import { BidiText } from "@/components/ui/RichText";
+import { BidiText, renderTextWithLucide } from "@/components/ui/RichText";
 import {
   SheetCellPreview,
   type SheetContextData,
@@ -121,16 +121,16 @@ export function MessageBubble({
   if (message.role === "user") {
     const userDir = detectTextDirection(message.content, "ltr");
     return (
-      <div className="flex items-start justify-end gap-3 max-w-3xl ms-auto w-full terra-animate-in">
-        <div className="flex flex-col items-end gap-1 max-w-[85%] sm:max-w-[74%]">
+      <div className="flex items-start justify-end gap-2.5 sm:gap-3 max-w-3xl ms-auto w-full terra-animate-in">
+        <div className="flex flex-col items-end gap-1 max-w-[88%] sm:max-w-[76%]">
           <div
             dir={userDir}
-            className={`rounded-2xl rounded-te-sm border border-primary/25 bg-user-bubble text-user-bubble-foreground px-4 py-2.5 text-sm font-medium leading-relaxed whitespace-pre-wrap break-words terra-subtle-shadow ${dirAlignClass(userDir)}`}
+            className={`rounded-[20px] rounded-te-[6px] border border-primary/20 bg-gradient-to-br from-user-bubble to-background-tertiary/70 text-user-bubble-foreground px-4 py-3 text-[14px] font-medium leading-[1.65] whitespace-pre-wrap break-words shadow-[0_10px_28px_-18px_rgba(42,32,12,0.45)] ${dirAlignClass(userDir)}`}
           >
             {message.content.includes("\n") ? (
               <BidiText text={message.content} fallbackDir={userDir} />
             ) : (
-              message.content
+              renderTextWithLucide(message.content, userDir)
             )}
           </div>
           <span
@@ -152,7 +152,7 @@ export function MessageBubble({
     return (
       <div className="flex items-start gap-3.5 max-w-3xl w-full terra-animate-in">
         <Avatar variant="assistant" size="md" />
-        <div className="flex-1 min-w-0 rounded-xl border border-red-600/30 bg-red-500/[0.08] p-4 text-sm text-red-900 dark:border-red-500/35 dark:text-red-100 space-y-3">
+        <div className="flex-1 min-w-0 rounded-2xl border border-red-600/25 bg-red-500/[0.07] p-4 text-sm text-red-900 dark:border-red-500/30 dark:text-red-100 space-y-3">
           <div className="flex items-center gap-2 font-display font-semibold text-red-700 dark:text-red-300 text-xs sm:text-sm">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>Unable to complete response</span>
@@ -187,7 +187,7 @@ export function MessageBubble({
         <Avatar variant="assistant" size="md" />
       </div>
 
-      <div className="flex-1 min-w-0 space-y-3 border-s-2 border-primary/25 ps-3.5 sm:ps-5">
+      <div className="flex-1 min-w-0 space-y-3 border-s border-primary/30 ps-4 sm:ps-5">
         <MessageHeader
           confidenceLevel={message.confidenceLevel}
           requiresClarification={message.requiresClarification}

@@ -192,6 +192,47 @@ function groupBlocksForDisplay(blocks: RichResponseBlock[]): RenderGroup[] {
   return groups;
 }
 
+function comparableText(value: string): string {
+  return sanitizePlainText(value).replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+/**
+ * The structured protocol carries both a one-line `summary` and the full block
+ * document. Show the summary as an editorial lead only when it adds information
+ * the first blocks do not already repeat.
+ */
+function getDistinctSummary(blocks: RichResponseBlock[], summary?: string): string {
+  const cleanSummary = sanitizeRichText(summary || "");
+  const normalizedSummary = comparableText(cleanSummary);
+  if (normalizedSummary.length < 12) return "";
+
+  const blockText = blocks
+    .map((block) => {
+      switch (block.type) {
+        case "heading":
+        case "paragraph":
+        case "callout":
+        case "quote":
+          return comparableText(block.text);
+        case "list":
+          return comparableText([block.title || "", ...block.items].join(" "));
+        case "metric":
+          return comparableText(`${block.label} ${block.value}`);
+        default:
+          return "";
+      }
+    })
+    .filter(Boolean);
+
+  const isRepeated = blockText.some(
+    (text) =>
+      text === normalizedSummary ||
+      (normalizedSummary.length > 40 && text.includes(normalizedSummary))
+  );
+
+  return isRepeated ? "" : cleanSummary;
+}
+
 /**
  * Unified, XSS-safe editorial renderer for `RichAIResponse` documents.
  * Supports bilingual Arabic RTL / English LTR typography, safe inline semantic tokens,
@@ -230,6 +271,10 @@ export function AIResponseRenderer({
   }
 
   const grouped = groupBlocksForDisplay(blocks);
+  const summaryLead = getDistinctSummary(blocks, response?.answer?.summary);
+  const summaryDir = summaryLead
+    ? detectTextDirection(summaryLead, rootFallbackDir)
+    : rootFallbackDir;
   const contentGroups = grouped.filter(
     (g) => g.kind !== "block" || (g.block.type !== "divider" && g.block.type !== "source_list")
   );
@@ -244,8 +289,20 @@ export function AIResponseRenderer({
   return (
     <div
       dir={rootDir}
-      className="space-y-3.5 text-[14.5px] sm:text-[15px] leading-[1.72] text-ai-bubble-foreground break-words"
+      className="terra-readable space-y-4 text-[14.5px] sm:text-[15px] leading-[1.75] text-ai-bubble-foreground break-words"
     >
+      {summaryLead && (
+        <div
+          dir={summaryDir}
+          className={clsx(
+            "border-s-2 border-primary/55 ps-3.5 text-[14.5px] sm:text-[15.5px] font-medium leading-[1.7] text-foreground",
+            dirAlignClass(summaryDir)
+          )}
+        >
+          <BidiText text={summaryLead} fallbackDir={summaryDir} />
+        </div>
+      )}
+
       {visibleGroups.map((entry) => {
         if (entry.kind === "metrics") {
           return (
@@ -290,7 +347,7 @@ export function AIResponseRenderer({
                   key={idx}
                   dir={headingDir}
                   className={clsx(
-                    "font-display text-lg font-bold border-b border-border/70 pb-1.5 mt-4 first:mt-0 tracking-tight",
+                    "font-display text-[17px] sm:text-lg font-bold border-b border-border/60 pb-2 mt-5 first:mt-0 tracking-tight",
                     dirAlignClass(headingDir),
                     TONE_HEADING_TEXT[tone]
                   )}
@@ -305,7 +362,7 @@ export function AIResponseRenderer({
                   key={idx}
                   dir={headingDir}
                   className={clsx(
-                    "font-display text-sm font-semibold mt-3 first:mt-0",
+                    "font-display text-[12px] font-semibold uppercase tracking-[0.08em] mt-4 first:mt-0",
                     dirAlignClass(headingDir),
                     TONE_HEADING_TEXT[tone]
                   )}
@@ -319,12 +376,16 @@ export function AIResponseRenderer({
                 key={idx}
                 dir={headingDir}
                 className={clsx(
-                  "font-display text-[15px] sm:text-base font-bold mt-4 first:mt-0 tracking-tight",
+                  "flex items-center gap-2 font-display text-[15px] sm:text-base font-bold mt-5 first:mt-0 tracking-tight",
                   dirAlignClass(headingDir),
                   TONE_HEADING_TEXT[tone]
                 )}
               >
-                {text}
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                />
+                <span>{text}</span>
               </h2>
             );
           }
@@ -344,7 +405,7 @@ export function AIResponseRenderer({
                     <p
                       key={keyBase}
                       dir={lineDir}
-                      className={clsx("leading-[1.72]", dirAlignClass(lineDir))}
+                      className={clsx("leading-[1.78]", dirAlignClass(lineDir))}
                     >
                       {renderTextWithLucide(lines[0]?.text ?? txt, lineDir)}
                     </p>
@@ -356,7 +417,7 @@ export function AIResponseRenderer({
                       <p
                         key={`${keyBase}-l-${lIdx}`}
                         dir={line.dir}
-                        className={clsx("leading-[1.72]", dirAlignClass(line.dir))}
+                        className={clsx("leading-[1.78]", dirAlignClass(line.dir))}
                       >
                         {renderTextWithLucide(line.text, line.dir)}
                       </p>
@@ -433,7 +494,7 @@ export function AIResponseRenderer({
                   <p
                     dir={titleDir}
                     className={clsx(
-                      "text-xs font-display font-semibold text-terra-ink-soft tracking-wide",
+                      "terra-eyebrow",
                       dirAlignClass(titleDir)
                     )}
                   >
@@ -443,7 +504,7 @@ export function AIResponseRenderer({
                 <ListTag
                   dir={listDir}
                   className={clsx(
-                    "ps-5 space-y-1.5 text-[14px] sm:text-[14.5px] marker:text-primary/80",
+                    "ps-5 space-y-2 text-[14px] sm:text-[14.5px] marker:text-primary/70",
                     block.style === "numbered" ? "list-decimal" : "list-disc"
                   )}
                 >
@@ -529,7 +590,7 @@ export function AIResponseRenderer({
                 key={idx}
                 dir={calloutDir}
                 className={clsx(
-                  "rounded-xl px-4 py-3 text-xs sm:text-[13.5px] flex items-start gap-2.5",
+                  "rounded-lg px-3.5 py-3 text-[12.5px] sm:text-[13.5px] flex items-start gap-2.5",
                   dirAlignClass(calloutDir),
                   TONE_BOX_STYLES[tone]
                 )}
@@ -540,7 +601,7 @@ export function AIResponseRenderer({
                     <p
                       dir={titleDir}
                       className={clsx(
-                        "font-display font-semibold text-xs tracking-wide",
+                        "font-display font-semibold text-[11.5px] uppercase tracking-[0.06em]",
                         dirAlignClass(titleDir)
                       )}
                     >

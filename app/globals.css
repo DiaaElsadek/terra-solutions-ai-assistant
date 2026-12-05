@@ -80,9 +80,19 @@
 
   --shadow-subtle: 0 4px 16px -6px rgba(42, 32, 12, 0.08), 0 1px 3px rgba(42, 32, 12, 0.05);
   --shadow-panel: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 28px -14px rgba(42, 32, 12, 0.12), 0 2px 6px -1px rgba(42, 32, 12, 0.05);
+  --shadow-composer: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 44px -22px rgba(42, 32, 12, 0.24), 0 2px 8px -2px rgba(42, 32, 12, 0.07);
+  --shadow-float: 0 24px 60px -28px rgba(42, 32, 12, 0.32), 0 4px 14px -6px rgba(42, 32, 12, 0.1);
   --shimmer-edge: rgba(143, 112, 40, 0.11);
   --shimmer-peak: rgba(143, 112, 40, 0.34);
   --selection-bg: rgba(143, 112, 40, 0.22);
+
+  --surface-raised: #ffffff;
+  --surface-sunken: #f4efe3;
+  --answer-surface: rgba(255, 255, 255, 0.74);
+  --composer-bg: rgba(255, 255, 255, 0.9);
+  --hairline: rgba(95, 72, 26, 0.13);
+  --gold-line: rgba(143, 112, 40, 0.34);
+  --confidence-track: rgba(143, 112, 40, 0.16);
 
   --ease-terra: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -152,9 +162,19 @@
 
   --shadow-subtle: 0 10px 30px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(203, 179, 106, 0.08);
   --shadow-panel: inset 0 1px 0 rgba(234, 224, 195, 0.045), 0 12px 32px -14px rgba(0, 0, 0, 0.65);
+  --shadow-composer: inset 0 1px 0 rgba(234, 224, 195, 0.06), 0 22px 52px -24px rgba(0, 0, 0, 0.8), 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 28px 70px -30px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(203, 179, 106, 0.1);
   --shimmer-edge: rgba(203, 179, 106, 0.12);
   --shimmer-peak: rgba(203, 179, 106, 0.48);
   --selection-bg: rgba(203, 179, 106, 0.28);
+
+  --surface-raised: #1b150b;
+  --surface-sunken: #100c07;
+  --answer-surface: rgba(27, 21, 11, 0.6);
+  --composer-bg: rgba(22, 18, 9, 0.92);
+  --hairline: rgba(203, 179, 106, 0.16);
+  --gold-line: rgba(203, 179, 106, 0.4);
+  --confidence-track: rgba(203, 179, 106, 0.18);
 }
 
 /* ═══════════════════════════════════════════════
@@ -203,6 +223,13 @@
   --color-surface-elevated: var(--surface-elevated);
   --color-surface-inset: var(--surface-inset);
   --color-surface-inset-header: var(--surface-inset-header);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-answer-surface: var(--answer-surface);
+  --color-composer-bg: var(--composer-bg);
+  --color-hairline: var(--hairline);
+  --color-gold-line: var(--gold-line);
+  --color-confidence-track: var(--confidence-track);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -368,6 +395,10 @@ html[data-theme-switching="true"] .terra-panel {
   box-shadow: var(--shadow-subtle);
 }
 
+.terra-float {
+  box-shadow: var(--shadow-float);
+}
+
 .terra-panel {
   background-color: var(--surface-elevated);
   border: 1px solid var(--border);
@@ -385,6 +416,63 @@ html[data-theme-switching="true"] .terra-panel {
 
 .terra-tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* ── Editorial surface primitives ── */
+.terra-eyebrow {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--terra-ink-soft);
+}
+
+.terra-composer-surface {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-raised) 92%, transparent) 0%, var(--composer-bg) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-composer);
+}
+
+.terra-composer-surface:focus-within {
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  box-shadow:
+    var(--shadow-composer),
+    0 0 0 3px color-mix(in srgb, var(--ring) 24%, transparent);
+}
+
+.terra-answer-surface {
+  background: var(--answer-surface);
+}
+
+.terra-record {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-raised) 55%, transparent) 0%, transparent 42%),
+    var(--card);
+}
+
+.terra-dot-grid {
+  background-image: radial-gradient(var(--hairline) 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+
+.terra-readable {
+  text-wrap: pretty;
+}
+
+.terra-confidence-track {
+  background: var(--confidence-track);
+}
+
+.terra-confidence-fill {
+  background: linear-gradient(90deg, var(--terra-gold-deep), var(--terra-gold));
+}
+
+.terra-scroll-shadow {
+  scrollbar-gutter: stable;
 }
 
 /* ═══════════════════════════════════════════════

@@ -11,11 +11,10 @@ import {
   ShieldAlert,
   Stethoscope,
   Tag,
-  XCircle,
 } from "lucide-react";
 import { clsx } from "clsx";
 import { Badge, type BadgeVariant } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
+import { BidiText } from "@/components/ui/RichText";
 import type {
   ClinicAnswerLanguage,
   ClinicSearchResultItem,
@@ -55,28 +54,28 @@ const AVAILABILITY_META: Record<
     icon: Stethoscope,
   },
   delayed: {
-    label: "Waiting Period Required",
-    labelAr: "يتطلب فترة انتظار",
+    label: "Delayed",
+    labelAr: "مؤجل",
     variant: "warning",
     icon: Clock,
   },
-  not_included: {
-    label: "Not Included",
-    labelAr: "غير مشمول",
-    variant: "warning",
-    icon: AlertTriangle,
+  contraindicated: {
+    label: "Contraindicated",
+    labelAr: "ممنوع طبيًا",
+    variant: "danger",
+    icon: ShieldAlert,
   },
   unavailable: {
     label: "Unavailable",
     labelAr: "غير متاح",
     variant: "danger",
-    icon: XCircle,
+    icon: AlertTriangle,
   },
-  contraindicated: {
-    label: "Contraindicated",
-    labelAr: "ممنوع طبيًا / يتعارض",
-    variant: "danger",
-    icon: ShieldAlert,
+  not_included: {
+    label: "Not Included",
+    labelAr: "غير مشمول",
+    variant: "muted",
+    icon: AlertTriangle,
   },
   prohibited_by_health_authority: {
     label: "Prohibited by Health Authority",
@@ -108,9 +107,9 @@ const PRICING_UNIT_LABELS: Record<string, { en: string; ar: string }> = {
 };
 
 /**
- * Displays a single verified FAQ entry returned strictly from the selected clinic's JSON.
- * Preserves verbatim answers, exact pricing rules, consultation requirements,
- * documented alternatives, and one-click exact answer copying.
+ * A single verified clinic FAQ record, presented as an editorial answer sheet:
+ * one primary answer surface, a quiet pricing strip, consolidated clinical
+ * conditions, and documented alternatives — without stacking unrelated cards.
  */
 export function SearchResultCard({
   result,
@@ -131,9 +130,14 @@ export function SearchResultCard({
   };
   const StatusIcon = statusInfo.icon;
 
+  const confidencePct = Number.isFinite(result.confidence)
+    ? Math.max(0, Math.min(100, Math.round(result.confidence * 100)))
+    : null;
+  const showConfidence = confidencePct !== null && confidencePct > 0;
+
   const handleCopyExactAnswer = async () => {
     try {
-      // Copy ONLY the exact stored answer without any added UI labels or wrapper text
+      // Copy only the exact stored answer, never UI labels or wrapper text.
       await navigator.clipboard.writeText(exactAnswer);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
@@ -155,19 +159,16 @@ export function SearchResultCard({
       }
     : null;
 
-  const showAlternatives =
-    result.alternatives.length > 0 &&
-    (result.availabilityStatus === "unavailable" ||
-      result.availabilityStatus === "prohibited_by_health_authority" ||
-      result.availabilityStatus === "not_applicable" ||
-      result.availabilityStatus === "not_included" ||
-      result.alternatives.length > 0);
+  const hasMedicalRules =
+    result.medicalRules.requires_price_confirmation ||
+    result.medicalRules.requires_consultation ||
+    Boolean(result.medicalRules.waiting_period) ||
+    result.medicalRules.contraindications.length > 0;
 
   return (
-    <Card className="terra-animate-in overflow-hidden shadow-sm border-border hover:border-border-hover transition-colors">
-      {/* Header Metadata Strip */}
-      <div className="border-b border-border/75 bg-background-secondary/65 px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+    <article className="terra-record terra-animate-in overflow-hidden rounded-2xl border border-border/80 shadow-[var(--shadow-subtle)]">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-background-secondary/55 px-4 py-2.5 sm:px-5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {totalResults > 1 && (
             <Badge variant={result.matchRank === 1 ? "gold" : "info"}>
               <Layers className="h-3 w-3" />
@@ -185,27 +186,50 @@ export function SearchResultCard({
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          {showConfidence && (
+            <div
+              className="flex items-center gap-1.5"
+              title="Retrieval confidence from the clinic FAQ index"
+            >
+              <span className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-foreground-muted/80">
+                Match
+              </span>
+              <span className="font-mono text-[11px] font-semibold text-terra-ink terra-tabular">
+                {confidencePct}%
+              </span>
+              <span
+                role="img"
+                aria-label={`Match confidence ${confidencePct} percent`}
+                className="terra-confidence-track h-1 w-12 overflow-hidden rounded-full"
+              >
+                <span
+                  className="terra-confidence-fill block h-full rounded-full"
+                  style={{ width: `${confidencePct}%` }}
+                />
+              </span>
+            </div>
+          )}
+
           <span
             title="Verified JSON Entry ID"
-            className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-[11px] font-medium text-foreground-muted"
+            className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground-muted"
           >
             {result.id}
           </span>
         </div>
-      </div>
+      </header>
 
-      <div className="p-4 sm:p-5 space-y-4">
-        {/* Topic & Matched Intent */}
+      <div className="space-y-4 p-4 sm:p-5">
         <div className="space-y-1.5">
-          <h3 className="font-display text-base sm:text-lg font-bold text-foreground leading-snug">
+          <h3 className="font-display text-base font-bold leading-snug text-foreground sm:text-lg">
             {result.treatmentOrTopic}
           </h3>
           {(result.normalizedIntentAr || result.normalizedIntentEn) && (
             <p
               dir={isRtl ? "rtl" : "ltr"}
               className={clsx(
-                "text-xs text-foreground-muted leading-relaxed",
+                "text-xs leading-relaxed text-foreground-muted",
                 isRtl ? "text-right font-arabic" : "text-left"
               )}
             >
@@ -216,15 +240,16 @@ export function SearchResultCard({
           )}
         </div>
 
-        {/* Exact Stored Answer Panel */}
-        <div className="rounded-xl border border-primary/25 bg-surface-inset p-4 space-y-3">
+        <section
+          aria-label={isRtl ? "الإجابة المعتمدة" : "Verified stored answer"}
+          className="rounded-xl border border-primary/20 bg-surface-inset p-3.5 sm:p-4"
+        >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+            <span className="terra-eyebrow">
               {isRtl ? "الإجابة المعتمدة (نص مطابق)" : "Verified Stored Answer"}
             </span>
 
             <div className="flex items-center gap-1.5">
-              {/* Language Switcher for Official Stored Field */}
               <div
                 className="inline-flex rounded-lg border border-border bg-card p-0.5"
                 role="group"
@@ -232,9 +257,10 @@ export function SearchResultCard({
               >
                 <button
                   type="button"
+                  aria-pressed={displayLang === "ar"}
                   onClick={() => setDisplayLang("ar")}
                   className={clsx(
-                    "px-2 py-0.5 text-[11px] font-medium rounded-md transition-colors cursor-pointer",
+                    "rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer",
                     displayLang === "ar"
                       ? "bg-primary text-primary-foreground"
                       : "text-foreground-muted hover:text-foreground"
@@ -244,9 +270,10 @@ export function SearchResultCard({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={displayLang === "en"}
                   onClick={() => setDisplayLang("en")}
                   className={clsx(
-                    "px-2 py-0.5 text-[11px] font-medium rounded-md transition-colors cursor-pointer",
+                    "rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer",
                     displayLang === "en"
                       ? "bg-primary text-primary-foreground"
                       : "text-foreground-muted hover:text-foreground"
@@ -260,7 +287,7 @@ export function SearchResultCard({
                 type="button"
                 onClick={() => void handleCopyExactAnswer()}
                 aria-label="Copy exact stored answer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:border-primary/50 hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-ring"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1 text-[11px] font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring cursor-pointer"
               >
                 {copied ? (
                   <>
@@ -279,22 +306,28 @@ export function SearchResultCard({
             </div>
           </div>
 
-          <p
+          <div
             dir={isRtl ? "rtl" : "ltr"}
             className={clsx(
-              "text-sm sm:text-[15px] font-medium text-foreground leading-relaxed whitespace-pre-wrap select-all",
+              "mt-2.5 select-all whitespace-pre-wrap text-[13.5px] font-medium leading-[1.75] text-foreground sm:text-sm",
               isRtl ? "text-right font-arabic" : "text-left"
             )}
           >
-            {exactAnswer}
-          </p>
-        </div>
+            <BidiText
+              text={exactAnswer}
+              fallbackDir={isRtl ? "rtl" : "ltr"}
+              lineClassName="leading-[1.75]"
+            />
+          </div>
+        </section>
 
-        {/* Structured Pricing Info (Preserving Exact Type, Unit, Amount, Currency) */}
         {result.pricing && (
-          <div className="rounded-xl border border-emerald-600/25 bg-emerald-500/[0.06] dark:border-emerald-500/30 dark:bg-emerald-500/[0.08] p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="space-y-0.5">
-              <div className="flex items-center gap-2 flex-wrap">
+          <section
+            aria-label="Verified pricing"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-600/25 bg-emerald-500/[0.06] px-4 py-3 dark:border-emerald-500/30 dark:bg-emerald-500/[0.08]"
+          >
+            <div className="min-w-0 space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
                   {isRtl ? pricingType?.ar : pricingType?.en}
                 </span>
@@ -303,45 +336,56 @@ export function SearchResultCard({
                 </Badge>
               </div>
               {result.pricing.notes && (
-                <p className="text-xs text-foreground-muted">
+                <p
+                  dir={isRtl ? "rtl" : "ltr"}
+                  className={clsx(
+                    "text-[11px] leading-relaxed text-foreground-muted",
+                    isRtl && "font-arabic"
+                  )}
+                >
                   {result.pricing.notes}
                 </p>
               )}
             </div>
 
-            <div className="font-display text-lg font-bold text-emerald-700 dark:text-emerald-300 terra-tabular">
+            <div
+              dir="ltr"
+              className="font-display text-xl font-bold text-emerald-700 dark:text-emerald-300 terra-tabular"
+            >
               {result.pricing.type === "starting_from" && (
-                <span className="text-xs font-medium me-1">From</span>
+                <span className="me-1 text-[11px] font-medium">
+                  {isRtl ? "يبدأ من" : "From"}
+                </span>
               )}
-              {result.pricing.max_amount
-                ? `${result.pricing.amount}–${result.pricing.max_amount}`
-                : result.pricing.amount}{" "}
-              <span className="text-xs font-semibold">
-                {result.pricing.currency}
-              </span>
+              <bdi>
+                {result.pricing.max_amount
+                  ? `${result.pricing.amount}–${result.pricing.max_amount}`
+                  : result.pricing.amount}
+              </bdi>{" "}
+              <span className="text-xs font-semibold">{result.pricing.currency}</span>
             </div>
-          </div>
+          </section>
         )}
 
-        {/* Mandatory Reminders & Clinical Conditions */}
-        {(result.medicalRules.requires_price_confirmation ||
-          result.medicalRules.requires_consultation ||
-          result.medicalRules.waiting_period ||
-          result.medicalRules.contraindications.length > 0) && (
-          <div className="space-y-2.5">
+        {hasMedicalRules && (
+          <section
+            aria-label="Clinical conditions and reminders"
+            className="overflow-hidden rounded-xl border border-border/70"
+          >
             {result.medicalRules.requires_price_confirmation && (
-              <div
-                role="note"
-                className="flex items-start gap-2.5 rounded-xl border border-amber-600/30 bg-amber-500/[0.08] dark:border-amber-500/30 dark:bg-amber-500/[0.09] px-3.5 py-2.5 text-xs text-amber-950 dark:text-amber-200"
-              >
-                <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <div className="font-semibold">
-                    {isRtl
-                      ? "تأكيد السعر مطلوب"
-                      : "Price Confirmation Required"}
-                  </div>
-                  <p dir={isRtl ? "rtl" : "ltr"} className={isRtl ? "font-arabic" : ""}>
+              <div className="flex items-start gap-2.5 border-b border-border/60 bg-amber-500/[0.05] px-3.5 py-2.5 dark:bg-amber-500/[0.07]">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-xs font-semibold text-amber-900 dark:text-amber-200">
+                    {isRtl ? "تأكيد السعر مطلوب" : "Price Confirmation Required"}
+                  </p>
+                  <p
+                    dir={isRtl ? "rtl" : "ltr"}
+                    className={clsx(
+                      "text-[11.5px] leading-relaxed text-amber-900/85 dark:text-amber-200/80",
+                      isRtl && "font-arabic"
+                    )}
+                  >
                     {isRtl
                       ? "يجب تأكيد السعر النهائي الحالي مع العيادة قبل تأكيده للعميل."
                       : "The exact current price must be confirmed directly with the clinic before quoting it as final."}
@@ -351,18 +395,21 @@ export function SearchResultCard({
             )}
 
             {result.medicalRules.requires_consultation && (
-              <div
-                role="note"
-                className="flex items-start gap-2.5 rounded-xl border border-sky-600/25 bg-sky-500/[0.07] dark:border-sky-500/30 dark:bg-sky-500/[0.08] px-3.5 py-2.5 text-xs text-sky-950 dark:text-sky-200"
-              >
-                <Stethoscope className="h-4 w-4 text-sky-700 dark:text-sky-400 shrink-0 mt-0.5" />
-                <div className="space-y-0.5">
-                  <div className="font-semibold">
+              <div className="flex items-start gap-2.5 border-b border-border/60 bg-sky-500/[0.05] px-3.5 py-2.5 dark:bg-sky-500/[0.07]">
+                <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-sky-700 dark:text-sky-400" />
+                <div className="min-w-0 space-y-0.5">
+                  <p className="text-xs font-semibold text-sky-950 dark:text-sky-200">
                     {isRtl
                       ? "استشارة الطبيب / الأخصائية مطلوبة"
                       : "Specialist / Doctor Consultation Required"}
-                  </div>
-                  <p dir={isRtl ? "rtl" : "ltr"} className={isRtl ? "font-arabic" : ""}>
+                  </p>
+                  <p
+                    dir={isRtl ? "rtl" : "ltr"}
+                    className={clsx(
+                      "text-[11.5px] leading-relaxed text-sky-950/85 dark:text-sky-200/80",
+                      isRtl && "font-arabic"
+                    )}
+                  >
                     {isRtl
                       ? "يلزم استشارة الطبيب أو الأخصائية المختصة لتقييم الحالة وتأكيد الأهلية قبل الإجراء."
                       : "A specialist or doctor consultation is mandatory to evaluate the case and confirm eligibility prior to the procedure."}
@@ -371,48 +418,52 @@ export function SearchResultCard({
               </div>
             )}
 
-            {(result.medicalRules.waiting_period ||
-              result.medicalRules.contraindications.length > 0) && (
-              <div className="rounded-xl border border-border bg-background-secondary/60 px-3.5 py-2.5 text-xs space-y-1.5">
-                {result.medicalRules.waiting_period && (
-                  <div className="flex items-center gap-2 text-foreground">
-                    <Clock className="h-3.5 w-3.5 text-primary shrink-0" />
-                    <span>
-                      <strong>Waiting Period:</strong>{" "}
-                      {result.medicalRules.waiting_period}
-                    </span>
-                  </div>
-                )}
-                {result.medicalRules.contraindications.length > 0 && (
-                  <div className="flex items-start gap-2 text-foreground">
-                    <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
-                    <span>
-                      <strong>Contraindications:</strong>{" "}
-                      {result.medicalRules.contraindications.join(" · ")}
-                    </span>
-                  </div>
-                )}
+            {result.medicalRules.waiting_period && (
+              <div className="flex items-start gap-2.5 border-b border-border/60 px-3.5 py-2.5 last:border-b-0">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <p className="min-w-0 text-[11.5px] leading-relaxed text-foreground">
+                  <strong className="font-semibold">
+                    {isRtl ? "فترة الانتظار:" : "Waiting Period:"}
+                  </strong>{" "}
+                  <bdi>{result.medicalRules.waiting_period}</bdi>
+                </p>
               </div>
             )}
-          </div>
+
+            {result.medicalRules.contraindications.length > 0 && (
+              <div className="flex items-start gap-2.5 bg-red-500/[0.04] px-3.5 py-2.5 last:border-b-0 dark:bg-red-500/[0.06]">
+                <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
+                <p className="min-w-0 text-[11.5px] leading-relaxed text-foreground">
+                  <strong className="font-semibold text-red-700 dark:text-red-300">
+                    {isRtl ? "موانع الاستخدام:" : "Contraindications:"}
+                  </strong>{" "}
+                  {result.medicalRules.contraindications.join(" · ")}
+                </p>
+              </div>
+            )}
+          </section>
         )}
 
-        {/* Documented Alternatives (Strictly from matched JSON record) */}
-        {showAlternatives && (
-          <div className="rounded-xl border border-primary/25 bg-primary/[0.05] px-3.5 py-3 space-y-1.5">
-            <div className="text-xs font-semibold text-primary">
+        {result.alternatives.length > 0 && (
+          <section
+            aria-label="Documented alternatives"
+            className="border-s-2 border-primary/40 ps-3.5"
+          >
+            <div className="terra-eyebrow">
               {isRtl
                 ? "البدائل الموثقة في سجل العيادة"
                 : "Documented Alternatives (Same Clinic Record)"}
             </div>
-            <ul className="list-disc list-inside space-y-0.5 text-xs text-foreground">
+            <ul className="mt-1.5 list-disc space-y-0.5 ps-4 text-xs leading-relaxed text-foreground marker:text-primary/70">
               {result.alternatives.map((alt, i) => (
-                <li key={i}>{alt}</li>
+                <li key={i} dir="auto">
+                  {alt}
+                </li>
               ))}
             </ul>
-          </div>
+          </section>
         )}
       </div>
-    </Card>
+    </article>
   );
 }

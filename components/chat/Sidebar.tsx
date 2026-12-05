@@ -85,7 +85,7 @@ export function Sidebar({
   const sidebarContent = (
     <aside
       aria-label="Conversation history sidebar"
-      className="flex h-full w-72 flex-col border-r border-border bg-sidebar"
+      className="flex h-full w-72 flex-col border-e border-border bg-sidebar"
     >
       {/* Top conversations header & collapse */}
       <div className="flex h-14 items-center justify-between gap-2 px-3.5 border-b border-border/80 shrink-0">
@@ -177,10 +177,10 @@ export function Sidebar({
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-1 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-1 pt-1">
           <Link
             href={ROUTES.home}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-foreground-muted hover:text-foreground hover:bg-background-tertiary transition-colors"
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[10.5px] text-foreground-muted transition-colors hover:bg-background-tertiary hover:text-foreground"
             title="Home"
           >
             <Home className="h-3.5 w-3.5" />
@@ -190,7 +190,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => setClearAllOpen(true)}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-foreground-muted hover:text-red-600 dark:hover:text-red-400 hover:bg-background-tertiary transition-colors"
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[10.5px] text-foreground-muted transition-colors hover:bg-background-tertiary hover:text-red-600 dark:hover:text-red-400"
             title="Clear all saved conversations"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -200,7 +200,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-foreground-muted hover:text-primary hover:bg-background-tertiary transition-colors"
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[10.5px] text-foreground-muted transition-colors hover:bg-background-tertiary hover:text-primary"
             title="Sign out"
           >
             <LogOut className="h-3.5 w-3.5" />
@@ -208,7 +208,7 @@ export function Sidebar({
           </button>
         </div>
 
-        <p className="text-[10px] text-foreground-muted/55 text-center">
+        <p className="px-2 text-center text-[9.5px] leading-snug text-foreground-muted/55">
           Terra Solutions · Internal Support Workspace
         </p>
       </div>
@@ -227,7 +227,7 @@ export function Sidebar({
         {isCollapsed ? (
           <aside
             aria-label="Collapsed workspace navigation"
-            className="flex h-full w-14 flex-col items-center justify-between border-r border-border bg-sidebar py-3"
+            className="flex h-full w-14 flex-col items-center justify-between border-e border-border bg-sidebar py-3"
           >
             <div className="flex flex-col items-center gap-2.5">
               <Link

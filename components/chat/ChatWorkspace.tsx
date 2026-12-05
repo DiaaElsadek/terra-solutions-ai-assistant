@@ -178,6 +178,7 @@ export function ChatWorkspace() {
           externalSearchAvailable={providerStatus?.externalSearchAvailable ?? false}
           includeExternalSearch={includeExternalSearch}
           onToggleExternalSearch={setIncludeExternalSearch}
+          clinicName={selectedClinic?.name}
         />
       </main>
 

@@ -79,7 +79,7 @@ export function InformationCard({
         <div
           dir={titleDir}
           className={clsx(
-            "border-b border-border/75 bg-surface-inset-header px-3.5 py-2 text-[11px] font-display font-semibold uppercase tracking-wider text-terra-ink-soft",
+            "border-b border-border/75 bg-surface-inset-header px-3.5 py-2 terra-eyebrow",
             dirAlignClass(titleDir)
           )}
         >

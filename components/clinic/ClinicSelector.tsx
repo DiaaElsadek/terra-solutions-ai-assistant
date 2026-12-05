@@ -143,7 +143,7 @@ export function ClinicSelector({
         onClick={() => (open ? setOpen(false) : openDropdown())}
         className={clsx(
           "group flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 text-start transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-ring",
-          fullWidth ? "w-full h-9" : "h-9 min-w-[215px] max-w-[280px]",
+          fullWidth ? "w-full h-10" : "h-10 min-w-[232px] max-w-[290px]",
           open
             ? "border-primary bg-card shadow-sm ring-2 ring-ring/40"
             : "border-border bg-background-secondary/85 hover:border-border-hover hover:bg-card"
@@ -161,9 +161,12 @@ export function ClinicSelector({
             <Building2 className="h-3 w-3" />
           </span>
 
-          <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1.5">
-              <span className="truncate text-xs font-semibold text-foreground">
+          <span className="flex min-w-0 flex-1 flex-col items-start leading-tight">
+            <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-foreground-muted/75">
+              Active clinic
+            </span>
+            <span className="flex w-full items-center gap-1.5">
+              <span className="truncate text-[11.5px] font-semibold text-foreground">
                 {selectedClinic.name}
               </span>
             </span>
@@ -215,7 +218,7 @@ export function ClinicSelector({
         aria-activedescendant={open ? activeOptionId : undefined}
         aria-hidden={!open}
         className={clsx(
-          "absolute end-0 top-[calc(100%+6px)] z-50 rounded-xl border border-border bg-popover text-popover-foreground shadow-xl p-1.5 origin-top-right transition-[opacity,transform,visibility] duration-150 ease-[var(--ease-terra)]",
+          "terra-float absolute end-0 top-[calc(100%+6px)] z-50 rounded-xl border border-border bg-popover text-popover-foreground p-1.5 origin-top transition-[opacity,transform,visibility] duration-150 ease-[var(--ease-terra)]",
           fullWidth ? "w-full min-w-[260px]" : "w-80 sm:w-[340px]",
           open
             ? "visible opacity-100 translate-y-0 scale-100 pointer-events-auto"
