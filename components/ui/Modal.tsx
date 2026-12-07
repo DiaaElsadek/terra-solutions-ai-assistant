@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 export interface ModalProps {
@@ -18,8 +19,11 @@ const MODAL_SIZES = {
   xl: "max-w-2xl",
 } as const;
 
+const noopSubscribe = () => () => {};
+
 /**
  * Accessible dialog overlay supporting Escape-key dismissal.
+ * Portals to `document.body` so ancestor transforms/scroll containers never clip it.
  */
 export function Modal({
   isOpen,
@@ -29,6 +33,12 @@ export function Modal({
   size = "lg",
   children,
 }: ModalProps) {
+  const isMounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -38,22 +48,22 @@ export function Modal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !isMounted) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
       <div
-        className="fixed inset-0 bg-[var(--overlay-backdrop)] backdrop-blur-xs"
+        className="fixed inset-0 bg-[var(--overlay-backdrop)] backdrop-blur-md"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full ${MODAL_SIZES[size]} rounded-xl bg-card border border-border-hover p-6 shadow-2xl terra-animate-in`}
+        className={`relative z-10 w-full ${MODAL_SIZES[size]} max-h-[90vh] overflow-y-auto rounded-xl bg-card border border-border-hover p-6 shadow-2xl terra-animate-in`}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
@@ -78,7 +88,8 @@ export function Modal({
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
