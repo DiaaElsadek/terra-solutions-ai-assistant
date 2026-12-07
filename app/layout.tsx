@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Tajawal } from "next/font/google";
 import { AuthProvider } from "@/lib/auth/context";
 import { ClinicProvider } from "@/lib/clinic/context";
 import { AppEntranceLoader } from "@/components/branding/AppEntranceLoader";
@@ -7,22 +7,10 @@ import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { THEME_INIT_SCRIPT } from "@/lib/theme/theme-script";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const ibmPlexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
+const tajawal = Tajawal({
+  variable: "--font-tajawal",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "700", "800"],
   display: "swap",
 });
 
@@ -46,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       dir="ltr"
       data-theme="dark"
-      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexArabic.variable} h-full antialiased`}
+      className={`${tajawal.variable} ${tajawal.className} h-full antialiased font-tajawal`}
       suppressHydrationWarning
     >
       <head>
@@ -56,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+      <body className={`${tajawal.className} min-h-full flex flex-col bg-background text-foreground antialiased font-tajawal`}>
         <script
           dangerouslySetInnerHTML={{
             __html:

@@ -254,9 +254,10 @@
   --color-terra-dark-800: var(--terra-dark-800);
 
   /* Fonts */
-  --font-sans: var(--font-inter), var(--font-arabic), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-arabic), var(--font-inter), sans-serif;
-  --font-arabic: var(--font-arabic), var(--font-inter), sans-serif;
+  --font-tajawal: var(--font-tajawal), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-tajawal), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-tajawal), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-tajawal), system-ui, -apple-system, sans-serif;
 }
 
 /* ═══════════════════════════════════════════════
